@@ -1,0 +1,13 @@
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Fichiers régénérables (volumineux)
+data/raw_pages.jsonl
+data/embeddings_*.npy
+data/*.partial
+
+# Document de l'enseignant (non redistribué)
+docs/Projets_5IA_SD.pdf

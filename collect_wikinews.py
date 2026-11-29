@@ -71,8 +71,45 @@ def publication_date(wikitext: str, categories: list[str]) -> date | None:
     return None
 
 
+# A table starts with "{|" or with a header template such as
+# {{Entête tableau charte alignement style|...}}, and ends with "|}" or
+# {{Fin de tableau}}. Both must stand at the start of a line.
+_TABLE_START = r"^[ \t]*(?:\{\||\{\{\s*(?:Ent[êe]te|D[ée]but)(?: de)? tableau[^{}]*\}\})"
+_TABLE_END = r"^[ \t]*(?:\|\}|\{\{\s*Fin(?: de)? tableau\s*\}\})"
+TABLE_PATTERN = re.compile(
+    _TABLE_START + r"(?:(?!" + _TABLE_START + r").)*?" + _TABLE_END,
+    flags=re.MULTILINE | re.DOTALL | re.IGNORECASE,
+)
+HTML_TABLE_PATTERN = re.compile(r"<table\b.*?</table\s*>", flags=re.IGNORECASE | re.DOTALL)
+FORMATTING_TAG_PATTERN = re.compile(
+    r"</?(?:div|span|center|font|small|big|p|br|u|s|blockquote)\b[^>]*>",
+    flags=re.IGNORECASE,
+)
+
+
+def remove_tables(wikitext: str) -> str:
+    """Remove wiki tables, innermost first to handle nested tables.
+
+    Tables hold scores, rankings and statistics rather than prose; their cell
+    attributes (style, colspan...) would otherwise leak into the text.
+    """
+    previous = None
+    while previous != wikitext:
+        previous = wikitext
+        wikitext = TABLE_PATTERN.sub(" ", wikitext)
+    return wikitext
+
+
 def clean_wikitext(wikitext: str) -> str:
     """Convert article wikitext into readable prose and omit reference sections."""
+    wikitext = HTML_TABLE_PATTERN.sub(" ", wikitext)
+    wikitext = FORMATTING_TAG_PATTERN.sub(" ", wikitext)
+    wikitext = remove_tables(wikitext)
+    wikitext = re.sub(
+        r"\{\{\s*[Cc]itation\s*\|([^{}|]+)(?:\|[^{}]*)?\}\}",
+        r"« \1 »",
+        wikitext,
+    )
     wikitext = re.sub(
         r"\{\{\s*[Ww]\s*\|[^|{}]+\|([^{}]+?)\s*\}\}",
         r"\1",
@@ -186,18 +223,38 @@ def list_article_pages(max_pages: int | None, delay: float) -> list[dict[str, An
 
 
 def fetch_page_batch(pages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Fetch content and categories for up to 50 pages.
+
+    The category list is capped per request (500 categories for the whole
+    batch), so the API may answer in several parts ("continue"). The parts are
+    merged; otherwise a published article could lose its "Article publié"
+    category and be dropped by mistake.
+    """
     page_ids = "|".join(str(page["pageid"]) for page in pages)
-    payload = _api_get(
-        {
-            "action": "query",
-            "pageids": page_ids,
-            "prop": "revisions|categories",
-            "rvprop": "timestamp|content",
-            "rvslots": "main",
-            "cllimit": "max",
-        }
-    )
-    return payload.get("query", {}).get("pages", [])
+    params = {
+        "action": "query",
+        "pageids": page_ids,
+        "prop": "revisions|categories",
+        "rvprop": "timestamp|content",
+        "rvslots": "main",
+        "cllimit": "max",
+    }
+    merged: dict[Any, dict[str, Any]] = {}
+    continuation: dict[str, Any] = {}
+    while True:
+        payload = _api_get({**params, **continuation})
+        for page in payload.get("query", {}).get("pages", []):
+            key = page.get("pageid", page.get("title"))
+            current = merged.get(key)
+            if current is None:
+                merged[key] = page
+                continue
+            current.setdefault("categories", []).extend(page.get("categories", []))
+            if not current.get("revisions") and page.get("revisions"):
+                current["revisions"] = page["revisions"]
+        continuation = payload.get("continue", {})
+        if not continuation:
+            return list(merged.values())
 
 
 def row_from_page(page: dict[str, Any]) -> dict[str, Any] | None:
@@ -240,12 +297,30 @@ def row_from_page(page: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+FIELDNAMES = [
+    "date",
+    "title",
+    "text",
+    "source",
+    "url",
+    "license",
+    "page_id",
+    "revision_timestamp",
+]
+
+
 def collect(
     output: Path = DEFAULT_OUTPUT,
     max_pages: int | None = None,
     batch_size: int = 50,
     delay: float = 1.25,
+    raw_output: Path | None = None,
 ) -> int:
+    """Download published articles and write the cleaned corpus CSV.
+
+    If ``raw_output`` is given, every page returned by the API is also saved
+    as one JSON line so the corpus can be rebuilt offline (``rebuild_from_raw``).
+    """
     if not 1 <= batch_size <= 50:
         raise ValueError("batch_size doit être compris entre 1 et 50.")
     if delay < 0:
@@ -253,36 +328,57 @@ def collect(
 
     output.parent.mkdir(parents=True, exist_ok=True)
     pages = list_article_pages(max_pages=max_pages, delay=delay)
-    fieldnames = [
-        "date",
-        "title",
-        "text",
-        "source",
-        "url",
-        "license",
-        "page_id",
-        "revision_timestamp",
-    ]
     written = 0
     partial_output = output.with_suffix(output.suffix + ".partial")
-    with partial_output.open("w", encoding="utf-8-sig", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
-        writer.writeheader()
-        for offset in range(0, len(pages), batch_size):
-            batch = pages[offset:offset + batch_size]
-            for page in fetch_page_batch(batch):
-                row = row_from_page(page)
-                if row is not None:
-                    writer.writerow(row)
-                    written += 1
-            file.flush()
-            print(
-                f"Pages traitées : {min(offset + batch_size, len(pages))}/{len(pages)}; "
-                f"articles publiés conservés : {written}",
-                file=sys.stderr,
-            )
-            time.sleep(delay)
+    raw_file = None
+    if raw_output is not None:
+        raw_output.parent.mkdir(parents=True, exist_ok=True)
+        raw_file = raw_output.open("w", encoding="utf-8")
+    try:
+        with partial_output.open("w", encoding="utf-8-sig", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
+            writer.writeheader()
+            for offset in range(0, len(pages), batch_size):
+                batch = pages[offset:offset + batch_size]
+                for page in fetch_page_batch(batch):
+                    if raw_file is not None:
+                        raw_file.write(json.dumps(page, ensure_ascii=False) + "\n")
+                    row = row_from_page(page)
+                    if row is not None:
+                        writer.writerow(row)
+                        written += 1
+                file.flush()
+                if raw_file is not None:
+                    raw_file.flush()
+                print(
+                    f"Pages traitées : {min(offset + batch_size, len(pages))}/{len(pages)}; "
+                    f"articles publiés conservés : {written}",
+                    file=sys.stderr,
+                )
+                time.sleep(delay)
+    finally:
+        if raw_file is not None:
+            raw_file.close()
     partial_output.replace(output)
+    return written
+
+
+def rebuild_from_raw(raw_path: Path, output: Path = DEFAULT_OUTPUT) -> int:
+    """Rebuild the corpus CSV from a raw JSONL cache, without any network access."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    written = 0
+    with raw_path.open(encoding="utf-8") as raw_file, output.open(
+        "w", encoding="utf-8-sig", newline=""
+    ) as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
+        writer.writeheader()
+        for line in raw_file:
+            if not line.strip():
+                continue
+            row = row_from_page(json.loads(line))
+            if row is not None:
+                writer.writerow(row)
+                written += 1
     return written
 
 
@@ -299,8 +395,24 @@ def main() -> None:
     )
     parser.add_argument("--batch-size", type=int, default=50)
     parser.add_argument("--delay", type=float, default=1.25)
+    parser.add_argument(
+        "--raw-output",
+        type=Path,
+        default=None,
+        help="Sauvegarder aussi les pages brutes (JSONL) pour reconstruire hors ligne.",
+    )
+    parser.add_argument(
+        "--from-raw",
+        type=Path,
+        default=None,
+        help="Reconstruire le CSV depuis un cache JSONL, sans télécharger.",
+    )
     arguments = parser.parse_args()
 
+    if arguments.from_raw is not None:
+        count = rebuild_from_raw(arguments.from_raw, arguments.output)
+        print(f"Corpus reconstruit dans {arguments.output} : {count} articles.")
+        return
     if arguments.max_pages is not None and arguments.max_pages < 1:
         parser.error("--max-pages doit être supérieur à zéro.")
     count = collect(
@@ -308,6 +420,7 @@ def main() -> None:
         max_pages=arguments.max_pages,
         batch_size=arguments.batch_size,
         delay=arguments.delay,
+        raw_output=arguments.raw_output,
     )
     print(f"Corpus écrit dans {arguments.output} : {count} articles.")
 

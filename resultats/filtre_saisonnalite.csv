@@ -1,0 +1,3 @@
+variante,alertes,vraies hausses,précision,vraies hausses conservées
+règle seule,83,25,0.3,1.0
+règle + filtre de saisonnalité,59,21,0.36,0.84

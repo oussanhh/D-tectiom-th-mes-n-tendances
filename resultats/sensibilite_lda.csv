@@ -1,0 +1,6 @@
+modèle,thèmes,C_v,NPMI,diversité,durée (s)
+"LDA K=10, vocabulaire 5000",10,0.557,0.237,0.84,17
+"LDA K=20, vocabulaire 1000",20,0.586,0.222,0.845,19
+"LDA K=20, vocabulaire 5000",20,0.523,0.186,0.855,5
+"LDA K=30, vocabulaire 5000",30,0.538,0.197,0.813,21
+"LDA K=38, vocabulaire 5000",38,0.545,0.205,0.845,27
