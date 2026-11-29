@@ -1,8 +1,8 @@
 variante,type,thèmes,hors thème (-1),ARI vs principal,ARI (articles classés dans les 2),épisodes détectés,épisodes du principal retrouvés,durée (s)
 graine 11,graine,42,0.294,0.746,0.815,90,0.88,15
-graine 73,graine,42,0.267,0.711,0.939,85,0.904,14
+graine 73,graine,42,0.267,0.711,0.939,85,0.904,15
 graine 123,graine,42,0.262,0.75,0.981,82,0.916,14
 min_topic_size=15,hyperparamètre,96,0.294,0.309,0.665,89,0.554,15
-min_topic_size=60,hyperparamètre,19,0.301,0.445,0.779,91,0.783,15
-n_neighbors=10,hyperparamètre,45,0.296,0.578,0.821,84,0.759,13
-n_neighbors=30,hyperparamètre,38,0.264,0.567,0.92,89,0.831,17
+min_topic_size=60,hyperparamètre,19,0.301,0.445,0.779,91,0.783,14
+n_neighbors=10,hyperparamètre,45,0.296,0.578,0.821,84,0.759,14
+n_neighbors=30,hyperparamètre,38,0.264,0.567,0.92,89,0.831,21
