@@ -1,0 +1,411 @@
+Topic,Words,Frequency,Timestamp
+-1,"cote, fievre jaune, harvey, fievre, loi",16,2012
+0,"championnat france, ligue, buts, championnat, journee",6,2012
+1,"ecole, tireur, newtown, fusillade, connecticut",8,2012
+2,"espagne football, championnat espagne, espagne, football, buts",2,2012
+3,"brubeck, dave brubeck, take five, shankar, take",2,2012
+4,"opposition, constitution, referendum, vote, referendum constitution",2,2012
+5,"one, humains, integralite, projet, elus devront",1,2012
+6,"syrie, syrien, opposition, coalition, syrienne",5,2012
+7,"rebelles, congolais, mali, rdc, kinshasa",14,2012
+8,"jeux olympiques, olympiques, election presidentielle, jeux, olympiques londres",1,2012
+9,"russe accident, disloque pris, tupolev compagnie, compagnie red, airlines disloque",1,2012
+10,"wikipedia, wikimedia, wikipedia francais, francais, œuvre",1,2012
+12,"centrale, quebec, gentilly, centrale nucleaire, travaux demantelement",1,2012
+13,"harvey, course, suedois, ski, epreuve equipe",1,2012
+14,"sagueneens, match, remparts, minute, duclair",1,2012
+16,"tunnel, tunnel autoroutier, autoroutier, japon, kilometres tokyo",1,2012
+17,"clinton, hillary clinton, hillary, john kerry, kerry",3,2012
+19,"ministre, cdp, cheick, cheick modibo, president",4,2012
+28,"bassin minier, minier, inaugure, sainte, louvre-lens",1,2012
+29,"ambassade, bangui, bangui manifestants, ambassade france, manifestation",1,2012
+33,"coree, coree nord, condamne lancement, conseil securite, resolutions",1,2012
+35,"nomme, ministre, ministre environnement, poste, environnement",1,2012
+36,"quebec prepare, ville, ski, ski fond, neige",1,2012
+-1,"pays, president, contre, france, gouvernement",370,2013
+0,"championnat france, ligue, buts, championnat, journee",73,2013
+1,"police, homme, train, accident, blesses",112,2013
+2,"espagne football, championnat espagne, espagne, football, buts",39,2013
+3,"mort, age, deces, cory, decede",35,2013
+4,"parti, ministre, elections, candidat, voix",41,2013
+5,"asteroide, terre, etoile, telescope, planete",37,2013
+6,"syrie, armee, morts, syrien, attentat",62,2013
+7,"mali, rebelles, onu, pays, armee",65,2013
+8,"ukraine, russie, ukrainien, russe, president",20,2013
+9,"vol, avion, airbus, boeing, appareil",24,2013
+10,"wikipedia, google, wikimedia, etudiants, encyclopedie",37,2013
+11,"etape, tour, peloton, maillot, echappee",16,2013
+12,"quebec, eau, montreal, chevaux, gouvernement",12,2013
+13,"epreuve, nordique, monde, jeux, combine nordique",14,2013
+14,"minute, rugby, championnat, france rugby, championnat france",32,2013
+16,"seisme, typhon, magnitude, haiyan, philippines",28,2013
+17,"etats-unis, obama, trump, president, congres",9,2013
+18,"tournoi, tournoi nations, nations, nations dispute, pays galles",5,2013
+19,"tour, president, bozize, libreville, cisse",10,2013
+20,"pilule, diane, laboratoires bayer, pilule diane, bayer",1,2013
+21,"loi, banques, europeenne, france, ordonnance",14,2013
+23,"virus, grippe aviaire, aviaire, grippe, ncov",3,2013
+24,"wabush, labrador, evacuee, wabush evacuee, forets sevissent",1,2013
+26,"festival, edition, rimouski, jazz, spectacles",7,2013
+27,"gaz schiste, schiste, nucleaire, arsenal, ecologie",2,2013
+28,"exposition, musee, quebec, montreal, œuvres",28,2013
+29,"manifestation, manifestants, france, paris, police",8,2013
+30,"concours, chanson, eurovision, concours eurovision, eurovision chanson",1,2013
+31,"greve, sncf, chefs, autochtones, chefs autochtones",9,2013
+32,"pape, vatican, eglise, pape francois, francois",14,2013
+33,"coree, coree nord, nord, pyongyang, kim",8,2013
+35,"parti, quebec, chef, ministre, tremblay",13,2013
+36,"alberta, quebec, pont, calgary, neige",14,2013
+37,"mariage, homosexuel, mariage homosexuel, loi, sexe",17,2013
+-1,"vallee, president, aoste, pays, vallee aoste",223,2014
+0,"championnat france, ligue, buts, championnat, journee",75,2014
+1,"police, homme, accident, personnes, aurait",71,2014
+2,"espagne football, championnat espagne, espagne, football, buts",37,2014
+3,"mort, age, deces, decede, acteur",34,2014
+4,"valls, manuel valls, president, manuel, ministre",29,2014
+5,"planete, espace, nobel, terre, nasa",22,2014
+6,"syrie, etat islamique, islamique, morts, sotloff",28,2014
+7,"boko haram, haram, boko, nigeria, francais",19,2014
+8,"ukraine, russie, ukrainien, russe, president",35,2014
+9,"avion, appareil, vol, passagers, airbus",14,2014
+10,"google, wikipedia, twitter, turquie, acces",15,2014
+11,"etape, van, remporte, classement, secondes",52,2014
+12,"canal, suez, paieront permis, canal parallele, ztl",3,2014
+13,"jeux, olympiques, jeux olympiques, olympique, olympiques sotchi",15,2014
+14,"rugby, france rugby, france, minute, match",17,2014
+15,"cogne, elter, resistance, vallee, cogne aciers",1,2014
+16,"seisme, typhon, magnitude, philippines, seisme magnitude",9,2014
+17,"hagel, secretaire defense, ashton carter, chuck hagel, chuck",2,2014
+18,"minute, but, match, marque, coupe monde",20,2014
+19,"ministre, secretaire etat, secretaire, etat, president",8,2014
+21,"balkany, nitrates, europeenne, france, commission",8,2014
+23,"patient, artificiel, cœur artificiel, cœur, carmat",1,2014
+26,"festival, edition, alba, films, cinema",8,2014
+27,"tesla, tesla motors, motors, nucleaires, reacteurs",5,2014
+28,"musee, exposition, quebec, montreal, mbam",7,2014
+29,"crise pacifique, sauvez, francais russe, guerre, sortie crise",1,2014
+30,"concours, eurovision, concours eurovision, chanson, eurovision chanson",2,2014
+31,"greve, sncf, aeroports, exams, majorite grevistes",2,2014
+32,"pape, pape francois, vatican, francois, eglise",6,2014
+33,"coree, coree nord, nord, kim, jong-un",6,2014
+36,"incendie montreal, incendie, montreal, quebec, securite incendie",1,2014
+37,"transcriptions, caminiti, mariages, giordano, conseil communal",1,2014
+-1,"match, pays, classement, france, moscou",307,2015
+0,"championnat france, ligue, buts, championnat, journee",79,2015
+1,"police, homme, train, paris, personnes",84,2015
+2,"espagne football, championnat espagne, espagne, football, buts",39,2015
+3,"mort, age, decede, deces, acteur",39,2015
+4,"parti, elections, tour, republicains, candidats",61,2015
+5,"planete, nasa, terre, comete, espace",50,2015
+6,"islamique, etat islamique, etat, attaque, palmyre",38,2015
+7,"pays, burundi, onu, mali, forces",17,2015
+8,"ukraine, russie, russe, ukrainien, lois",12,2015
+9,"avion, vol, airbus, appareil, ecrase",43,2015
+10,"google, wikipedia, facebook, wikimedia, alphabet",7,2015
+11,"etape, tour, remporte, classement, kilometres",30,2015
+12,"montreal, quebec, voitures, bombardier, ville",8,2015
+13,"ski, jeux, champion, olympiques, jeux olympiques",11,2015
+14,"minute, rugby, clermont, france rugby, penalite",12,2015
+15,"nouvel chinois, casino, nouvel, saint-vincent, chinois",1,2015
+16,"seisme, magnitude, seisme magnitude, nepal, typhon",13,2015
+17,"hillary, hillary clinton, clinton, trump, candidate",4,2015
+18,"monde rugby, coupe monde, coupe, rugby, monde",12,2015
+19,"president, muhammadu buhari, muhammadu, buhari, rajaonarimampianina",4,2015
+20,"asl, rapporte, organisme asl, pic diffusion, contre grippe",1,2015
+21,"banques, pen, sursis, loi, proxenetisme",13,2015
+22,"roller, in line, roller in, line hockey, line",1,2015
+23,"patient, cœur artificiel, artificiel, laboratoire carmat, carmat",1,2015
+24,"chiens, dossard, checkpoint, iditarod, course",56,2015
+25,"triathlon, titre, course, ironman, monde",20,2015
+26,"festival, noir, edition, noir in, in festival",12,2015
+27,"energie, hydrocarbures, energetique, gaz, quebec",4,2015
+28,"musee, exposition, quebec, montreal, œuvres",9,2015
+29,"paris, rassemblement, france, solidarite, manifestation",11,2015
+30,"concours, eurovision, demi-finale, concours eurovision, chanson",5,2015
+31,"aeroport, greve, chinois, privatisation, toulouse",16,2015
+32,"pape, vatican, pape francois, sainte, francois",7,2015
+33,"coree, coree nord, nord, coree sud, execute",2,2015
+35,"trudeau, ministres, autochtone, canada, ministre",1,2015
+37,"mariage, homosexuel, mariage homosexuel, legalise, sexe",3,2015
+-1,"gmt, hausse, bbc, chomage, france",144,2016
+0,"championnat france, ligue, buts, championnat, journee",76,2016
+1,"homme, police, aurait, blesses, morts",63,2016
+2,"espagne football, championnat espagne, espagne, football, buts",41,2016
+3,"mort, age, deces, decede, france deces",47,2016
+4,"parti, valls, primaire, socialiste, manuel valls",16,2016
+5,"planete, terre, nasa, sonde, scientifiques",40,2016
+6,"armee, islamique, etat islamique, syrie, daech",25,2016
+7,"burundi, droits homme, pays, nkurunziza, droits",42,2016
+8,"ukraine, separatistes, donbass, russie, minsk",5,2016
+9,"avion, ecrase, appareil, vol, compagnie",15,2016
+10,"snapchat, facebook, application, wikipedia, instagram",8,2016
+12,"simplifies, controles frontaliers, frontaliers, controles, frontiere",1,2016
+13,"jeux, rio, olympiques, jeux olympiques, olympique",53,2016
+14,"minute, rugby, match, montpellier, penalite",21,2016
+16,"seisme, magnitude, seisme magnitude, ouragan, frappe",9,2016
+17,"trump, donald, donald trump, utc, resultats detailles",5,2016
+18,"tournoi nations, minute, nations, journee, tournoi",9,2016
+19,"president, president sortant, election, denis sassou-nguesso, sassou-nguesso",3,2016
+20,"dengue, vaccin, philippines, sanofi, sanofi pasteur",1,2016
+21,"europeenne, commission, loi, austerite, commission europeenne",5,2016
+22,"jeunesse hiver, olympiques jeunesse, ouverture jeux, jeunesse, hiver",1,2016
+23,"francais, deces, mort, covid, maladie",2,2016
+24,"chiens, course, mushers, musher, iditarod",2,2016
+25,"course, titre, triathlon, epreuve, seconde",28,2016
+26,"festival, avignon, biskra, ouverture festival, festival avignon",4,2016
+28,"assia, assia djebar, djebar, montreal, memoire",1,2016
+29,"paris, manifestation, militaires, communaute chinoise, collectif",2,2016
+30,"concours, demi-finale, chanson, qualifies, eurovision",5,2016
+31,"chauffeurs, uber, taxi, uberx, greve",5,2016
+32,"pape, eglise, diocese, cremation, instruction",5,2016
+33,"coree, coree nord, nord, missile, kim",7,2016
+35,"montreal, projet montreal, plante, coderre, valerie plante",2,2016
+36,"froid, canada nord, temperature, nord etats-unis, canada",1,2016
+-1,"fillon, francois fillon, francois, france, euros",121,2017
+0,"championnat france, ligue, buts, championnat, journee",79,2017
+1,"homme, police, aurait, attentat, personnes",64,2017
+2,"espagne football, championnat espagne, espagne, football, buts",42,2017
+3,"age, mort, deces, decede, ancien",32,2017
+4,"voix, hamon, tour, candidat, parti",26,2017
+5,"terre, etoile, lune, etoiles, sonde",21,2017
+6,"daech, armee, syrie, ville, offensive",31,2017
+7,"burundi, onu, pays, boko haram, haram",12,2017
+8,"russie, ukraine, russe, russes, poutine",7,2017
+9,"avion, ecrase, appareil, compagnie, vol",7,2017
+10,"fox, wikipedia, disney, century fox, century",6,2017
+11,"barguil, maillot, tour, warren barguil, froome",3,2017
+12,"terres, tompkins, chili, donation, parcs",2,2017
+14,"minute, neymar, penalite, rugby, toulon",5,2017
+16,"tempete, seisme, foyers, magnitude, electricite",4,2017
+17,"trump, etats-unis, donald trump, donald, president",13,2017
+18,"tournoi nations, tournoi, cinquieme journee, nations, cinquieme",2,2017
+19,"jammeh, barrow, president, yahya jammeh, rdc",5,2017
+20,"vaccins, vaccin, vaccination, obligatoires, covid",1,2017
+21,"loi, prescription, infractions, delais prescription, areva",5,2017
+25,"course, triathlon, epreuve, titre, seconde",9,2017
+27,"energie, nucleaire, energies, electricite, production",4,2017
+30,"concours, chanson, eurovision, concours eurovision, eurovision chanson",6,2017
+32,"pape, vatican, eglise, ordre malte, festing",2,2017
+33,"coree, coree nord, nord, kim, coree sud",5,2017
+36,"montreal, quebec, etat urgence, inondations, neige",4,2017
+-1,"france, pays, olympiques, duque, jeux olympiques",55,2018
+0,"championnat france, ligue, buts, championnat, journee",79,2018
+1,"police, maelys, homme, personnes, train",16,2018
+2,"espagne football, championnat espagne, espagne, football, buts",39,2018
+3,"deces, age, mort, apollo, alan bean",10,2018
+4,"parti, elections, jean-marie, partis, benalla",9,2018
+5,"spatiale, nasa, supernova, terre, telescope",11,2018
+6,"attentat, afghans, morts, double attentat, afghanistan",3,2018
+7,"examens, attaque, burkinabes, barkhane, ambassade",3,2018
+8,"swaziland, roi, russie, roi swaziland, mswati iii",2,2018
+9,"ecrasement avion, avion, ecrasement, passagers, aerienne causes",1,2018
+10,"wikipedia, studio, wikimedia, valve, jeu",12,2018
+13,"theo gmur, gmur, jeux paralympiques, theo, paralympiques",4,2018
+14,"minute, castres, penalite, urdapilleta, montpellier",3,2018
+15,"gilets, jaunes, gilets jaunes, ordre, agents ordre",34,2018
+16,"japon, magnitude, seisme, tsunami, seisme magnitude",6,2018
+17,"trump, etats-unis, mccabe, barbara bush, donald trump",3,2018
+18,"tournoi, tournoi nations, quatrieme journee, nations, angleterre chelem",1,2018
+21,"tapisserie, tapisserie bayeux, bayeux, may, royaume-uni",3,2018
+22,"representant, patinage, programme, libre, programme libre",45,2018
+23,"grippe aviaire, aviaire, grippe, humain, humain grippe",1,2018
+29,"manifestations, alexandre benalla, elysee, benalla, collaborateur elysee",3,2018
+30,"concours, eurovision, chanson, concours eurovision, eurovision chanson",5,2018
+31,"greve, sncf, pousse-pousse, pousse-pousse pallier, hidalgo propose",3,2018
+33,"coree, coree nord, nord, nucleaires, presse coree",2,2018
+35,"quebec, dossier, caq, interimaire parti, chef interimaire",1,2018
+37,"mariage, homosexuel, mariage homosexuel, pride, caraibes",3,2018
+-1,"previsions, hamilton, leclerc, temperatures, charles leclerc",68,2019
+0,"championnat france, ligue, buts, championnat, journee",82,2019
+1,"police, explosion, personnes, train, blesses",19,2019
+2,"espagne football, championnat espagne, espagne, football, buts",41,2019
+3,"mort, deces, age, president, jacques",9,2019
+4,"elections presidentielles, presidentielles, maros, maros sefcovic, zuzana caputova",2,2019
+5,"lunes, saturne, trou noir, trou, astronomie",3,2019
+6,"manifestations, irak, hais, vague, vague manifestations",2,2019
+7,"tchad, khaled nezzar, nezzar, ecole coranique, coranique",6,2019
+8,"noursoultan, astana, nazarbaiev, noursoultan nazarbaiev, prenom ancien",2,2019
+9,"ethiopian airlines, ethiopian, boeing max, max, airlines",4,2019
+10,"google, amende, votee assemblee, haine internet, position dominante",2,2019
+11,"etape, maillot, tour, tour france, remporte",14,2019
+12,"parc, naturel regional, beaumont-du-ventoux, parc naturel, creation parc",1,2019
+14,"france rugby, rugby, championnat france, france, match",4,2019
+15,"gilets, jaunes, gilets jaunes, ordre, manifestants",52,2019
+16,"seisme, littoral normand, naruhito, km, normand",5,2019
+18,"monde rugby, coupe monde, coupe, rugby, monde",23,2019
+19,"toboula, modeste toboula, gambie, modeste, jawara",3,2019
+22,"representant, patinage, programme, libre, remporte",17,2019
+25,"rallye, wrc, rallye australie, annule, australie",1,2019
+26,"centre national, national musique, musique, centre, national",1,2019
+27,"fusion, psa, automobile, fusion groupe, fiat-chrysler",1,2019
+29,"manifestants, climat, bruxelles, manifestation, police",3,2019
+30,"demi-finale, eurovision, concours, qualifies, chanson",4,2019
+31,"bruxelles belgique, relier, vienne, autriche, bruxelles",1,2019
+33,"shim, cho, coree, shim suk-hee, suk-hee",1,2019
+37,"couple, couple homosexuels, homosexuels, agresseurs, agresse",1,2019
+-1,"echecs, covid, vraiment, pays, personnes",142,2020
+0,"championnat france, ligue, buts, championnat, journee",56,2020
+1,"police, ours, suspect, homme, incendie",22,2020
+2,"espagne football, championnat espagne, espagne, football, buts",35,2020
+3,"johnny, johnny depp, depp, mort, age",12,2020
+4,"ministre, elections, tour, candidat, philippe",24,2020
+5,"utc, lancement, capsule, astronautes, spacex",15,2020
+6,"irakiens, temple, liban, manifestations liban, temple hindou",3,2020
+7,"archives, kamto, tutsis, mrc, rwanda",3,2020
+8,"loukachenko, navalny, bielorussie, palais independance, medecins allemands",2,2020
+9,"avion, appareil, snowbirds, vol, ecrase",7,2020
+10,"wikipedia, wikimedia, twitter, zuckerberg, trump",7,2020
+11,"tour, peloton, tete, etape, secondes",5,2020
+12,"quebec, projet, montreal, gouvernement, tramway",11,2020
+14,"olympique marseille, ligue, olympique, stade, suspicions covid",2,2020
+15,"midnight, midnight sun, sun, twilight, amani",2,2020
+16,"croatie, seisme, zagreb, magnitude, tremblement terre",3,2020
+17,"trump, biden, donald, donald trump, etats-unis",16,2020
+18,"tournoi nations, tournoi, nations, nations dispute, nations resultats",2,2020
+19,"benin, kinshasa, coup etat, accorhotels arena, accorhotels",5,2020
+20,"covid, vaccin, vaccination, sante, contre covid",46,2020
+21,"europeenne, europeen, loi, france, parlement",8,2020
+23,"covid, coronavirus, confinement, personnes, sante",50,2020
+24,"votes suivie, votes, wikimedia, wikimedia commons, commons",1,2020
+26,"festival, edition, avignon, festival avignon, pain",7,2020
+27,"electriques, magna, lg, coentreprise, voitures",3,2020
+29,"adama, traore, adama traore, manifestation, œdeme",1,2020
+30,"concours, eurovision, chanson, concours eurovision, eurovision chanson",1,2020
+32,"abbe mathias, ceb, mathias vigan, pape, mathias",1,2020
+33,"kim, coree, coree nord, kim jong-un, jong-un",4,2020
+34,"km, vitesses, km sens, sens, moyenne km",4,2020
+35,"duhaime, quebec, eric duhaime, quebec eric, conservateur quebec",5,2020
+36,"ontario quebec, ontario, confinement, quebec, periode",1,2020
+37,"mariage, homosexuel, mariage homosexuel, costa rica, rica",1,2020
+-1,"quebec, montreal, projet, ingenieurs, francais",37,2021
+0,"championnat france, ligue, buts, championnat, journee",82,2021
+1,"cannes, frere, raoult, didier raoult, personnes",11,2021
+2,"espagne football, championnat espagne, espagne, football, buts",47,2021
+3,"mort, age, radio, setlakwe, decede",10,2021
+4,"lrem, regionales, elections regionales, elections, mitterand",9,2021
+5,"depassement terre, terre, depassement, footprint, footprint network",1,2021
+6,"hezbollah, amal, attentat, beyrouth, afghanistan",2,2021
+7,"myanmar, birmanie, manifestations, coup etat, etat guinee",3,2021
+8,"russe, navalny, russie, ukraine, alexei navalny",2,2021
+9,"rafale, egypte, sous-marin, commande, achat",2,2021
+10,"wikipedia, cheep, eric zemmour, zemmour, page",3,2021
+11,"doubey, peloton, avance, secondes, tete",1,2021
+12,"quebec, eau, municipalites, milieux, environnement",73,2021
+16,"seisme, magnitude, harnai, tremblement terre, tremblement",2,2021
+17,"trump, capitole, donald trump, donald, etats-unis",8,2021
+18,"tournoi nations, tournoi, pays galles, galles, nations",2,2021
+19,"electorale, decentralisation gouvernance, chabi, gouvernance locale, cena",2,2021
+20,"vaccin, covid, vaccination, approuve, pays",15,2021
+21,"cour cassation, cassation, passe sanitaire, loi climat, sanitaire",3,2021
+23,"covid, pandemie, deces, confirmes, sante",2,2021
+27,"fiat, cesser vendre, electrique, vendre, moteur",1,2021
+34,"km, vitesses, km sens, sens, moyenne km",12,2021
+35,"quebec, labeaume, regis, elections municipales, municipales",6,2021
+36,"bris, aqueduc, bris conduites, conduites aqueduc, conduites",1,2021
+-1,"euros, milliards, gaz, prix, milliards euros",84,2022
+1,"homme, accident, police, voiture, pompiers",19,2022
+3,"mort, gorbatchev, mikhail, mikhail gorbatchev, age",15,2022
+4,"parti, cdu, sarre, edf, reacteurs",8,2022
+5,"decouverte, nasa, etoile, planete, telescope",9,2022
+6,"turquie, grece, faculte droit, al-zawahiri chef, turc",4,2022
+7,"haiti, carburant, communaute internationale, demande communaute, internationale envoyer",1,2022
+8,"ukraine, russie, russe, ukrainien, president",58,2022
+9,"avion, vol, ecrase, appareil, ecrasement",5,2022
+10,"medias, google, irobot, wikipedia, telegram",6,2022
+12,"oder, fleuve oder, poissons morts, gal, villages",3,2022
+13,"ski, svindal, saut, saut ski, sport",3,2022
+14,"melun, arbitre, joueurs, match, fc melun",2,2022
+15,"marche vert, vert noel, vert, aoste, croix-noire",2,2022
+16,"alcool, consommation, japon, consommation alcool, litre",1,2022
+18,"minute, enner, enner valencia, valencia, minute carton",1,2022
+20,"covid, vaccin, vaccination, vaccins, jair bolsonaro",5,2022
+21,"loi, elisabeth borne, borne, elisabeth, ministre elisabeth",3,2022
+23,"covid, admission, motif admission, admission covid, bresil",2,2022
+26,"aoste, festival, splendor, theatre splendor, vallee",5,2022
+27,"nucleaire, gaz, electricite, prix, energie",26,2022
+30,"concours, eurovision, organisateurs concours, diffuseur public, diffuseur",1,2022
+32,"pape, vatican, pape francois, francois, cyrille",3,2022
+34,"km, vitesses, km sens, sens, moyenne km",17,2022
+35,"morrison, scott morrison, scott, ministre, secret",1,2022
+36,"quebec, ontario quebec, ontario, orage, canada",1,2022
+-1,"depart, place, depart place, drapeau, gouvernement",88,2023
+1,"police, homme, accident, lizzo, enquete",46,2023
+3,"mort, age, mort age, toure, deces",34,2023
+4,"macron, vote, elections, ministre, pologne",13,2023
+5,"galaxies, spatial, nasa, telescope, mission",16,2023
+6,"gaza, hamas, israel, bande gaza, bande",10,2023
+7,"casques bleus, casques, bleus, mission, onu",8,2023
+8,"ukraine, russie, russe, president, munitions",15,2023
+9,"avion, vol, alef, alef aeronautics, aeronautics",4,2023
+10,"meta, google, wikipedia, utilisateurs, loi",12,2023
+12,"trottinettes, trottinettes electriques, quebec, electriques, seance",2,2023
+13,"jonglerie, cozen, jongler, james, james cozen",1,2023
+14,"minute, serveur, minute remplacement, minute but, funcraft",2,2023
+17,"rhodes, trump, etats-unis, americain, donald trump",3,2023
+18,"rdc, leopards, diables rouges, diables, leopards rdc",2,2023
+19,"rdc, president, tshisekedi, kinshasa, election",17,2023
+20,"vaccins, rwanda, production vaccins, arnm, biontech",1,2023
+21,"censure, motion censure, reforme, motion, deputes",2,2023
+27,"mirziyoyev, ouzbekistan, changement climatique, shavkat mirziyoyev, shavkat",1,2023
+28,"exposition, asie centrale, artistes, chine, asie",1,2023
+29,"collectif noustoutes, noustoutes, manifestation, collectif, transfeministe",1,2023
+30,"concours, eurovision, chanson, concours eurovision, eurovision chanson",7,2023
+31,"greve, ports, syndicat, association employeurs, employeurs maritimes",1,2023
+34,"km, vitesses, km sens, sens, moyenne km",5,2023
+35,"chow, olivia chow, olivia, toronto, chow remporte",1,2023
+36,"feux, foret, feux foret, canada, qualite air",6,2023
+37,"rinkevics, homosexuel, edgars, edgars rinkevics, etat ouvertement",1,2023
+-1,"match contre, remporte match, contre, match, remporte",65,2024
+0,"championnat france, ligue, buts, championnat, journee",2,2024
+1,"police, depenalisation, interrogees, personnes, personnes interrogees",12,2024
+2,"espagne, espagne football, championnat espagne, football, buts",2,2024
+3,"stuhr, mort, laetitia, deces, jerzy stuhr",7,2024
+4,"site, republicain page, page site, fiche republicain, site ministere",20,2024
+5,"nobel, prix nobel, travaux, proteines, physique",3,2024
+6,"hezbollah, libanais, israel, liban, ministre libanais",7,2024
+7,"rdc, togo, rwanda, alliance fleuve, jean-jacques mamba",6,2024
+8,"manifestation, rassemblement, ukraine, russie, ukrainienne",6,2024
+9,"moulin-rouge, ailes, finlandais, avion, valeur",4,2024
+10,"jeu, wikipedia, video, mojang, brose",8,2024
+12,"espaces, jeunes, quebec, caledon, plan",3,2024
+13,"jeux, medaille, jeux paralympiques, paralympiques, brisbane",4,2024
+14,"mbappe, kylian, kylian mbappe, madrid, real madrid",3,2024
+16,"japon, seisme, fuji, perces, mont fuji",3,2024
+17,"trump, donald trump, donald, biden, etats-unis",8,2024
+18,"football, nations football, coupe, coupe afrique, afrique nations",4,2024
+19,"president, kinshasa, republique, meubles, ministres",8,2024
+20,"contre mpox, mpox, doses, variole singe, variole",2,2024
+21,"propositions, travail regime, modification code, code travail, modification",1,2024
+23,"san francisco, francisco, clade, san, departement sante",1,2024
+29,"depart, depart place, place, rassemblement, paris",5,2024
+30,"demi-finale, concours, eurovision, concours eurovision, eurovision chanson",2,2024
+31,"greve, fanichet, sncf, week-end, tgv",2,2024
+33,"destitution, coree, yoon, han duck-soo, duck-soo",2,2024
+36,"pont, caledonia, mto, inspections, pont caledonia",1,2024
+37,"georgie parlement, relations homosexuelles, homosexuelles, loi, mariage",1,2024
+-1,"gaza, personnes, pays, contre, place",83,2025
+1,"police, homme, incendie, incendies, pompiers",26,2025
+2,"espagne football, championnat espagne, espagne, football, buts",4,2025
+3,"deces, mort, cinema, age, decede",7,2025
+4,"etudiante, ministre, zoran milanovic, milanovic, zoran",5,2025
+6,"gaza, palestiniens, frappes, accord, bande",7,2025
+7,"rwanda, congo, rebelles, soldats, armee",22,2025
+8,"ukraine, russie, russe, president, ukrainien",13,2025
+9,"avion, ecrase, accident, appareil, vol",6,2025
+10,"wikipedia, contributeurs, tiktok, point, journaliste",11,2025
+11,"tour abitibi, abitibi, tour, abitibi femmes, oda",1,2025
+14,"psg, finale, ligue champions, club parisien, champions",1,2025
+15,"cloudflare, panne, panne cloudflare, tableau bord, api",1,2025
+16,"cyclone, mayotte, seisme, alerte, magnitude",5,2025
+17,"trump, donald trump, donald, etats-unis, president",11,2025
+18,"republique congo, congo, fifa, republique, football international",1,2025
+19,"namibie, president, pays, mahamoud, nandi-ndaitwah",8,2025
+21,"lfi, tickets-restaurant, censure, prolongation, loi",2,2025
+26,"festival, cinema, cinema setif, guerouabi, marouane guerouabi",3,2025
+29,"manifestation, paris, manifestants, rassemblement, mobilisation",9,2025
+30,"concours, donne points, points donne, eurovision, chanson",6,2025
+31,"tournee, metal, korn, gojira, loathe",1,2025
+32,"pape, vatican, francois, cardinal, pape francois",2,2025
+33,"coree, yoon suk-yeol, suk-yeol, yoon, coree sud",1,2025
+35,"trudeau, liberal, parti, canada, demission",1,2025
+37,"mariage, lgbtqia, droits, lgbt, efs",3,2025

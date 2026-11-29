@@ -1,0 +1,4 @@
+modèle,C_v,NPMI,diversité,mots vides dans les mots-clés,mêmes groupes que le principal (ARI),exemple (thème 0)
+CountVectorizer par défaut (sans mots vides FR),0.783,0.4,0.532,0.455,1.0,"ligue, buts, championnat, journée, france, inscrits"
+Vectoriseur français (modèle principal),0.749,0.407,0.826,0.0,1.0,"championnat france, ligue, buts, championnat, journee, france"
+Vectoriseur français + KeyBERTInspired,0.48,0.111,0.808,0.0,1.0,"buts rencontre, rencontre total, douzieme journee, onzieme journee, rencontre, cinquieme journee"

@@ -1,27 +1,65 @@
-# Sujet 4 — Thèmes et tendances émergentes
+# Sujet 4 — Détection de thèmes et de tendances émergentes
 
-Le notebook `notebooks/Sujet4_Themes_et_tendances.ipynb` compare un modèle LDA à BERTopic, suit les thèmes par mois et applique une règle explicite de détection des hausses. Les helpers réutilisables sont dans `analysis.py`; la collecte MediaWiki est dans `collect_wikinews.py`.
+Projet de TALN (EMSI Rabat, 5e année IA & Science des Données) — **Abdellah Elmir, Soufiane Kelmous**.
 
-## Données disponibles
+Sans étiquettes, le système regroupe ≈ 6 900 articles datés de **Wikinews en français** (2012–2025) par thème,
+nomme les thèmes avec un modèle de langage puis les fait valider par un humain, et repère avec une **règle
+statistique explicite** les thèmes qui apparaissent ou progressent. Focus : numérique & informatique, commerce &
+économie.
 
-Le snapshot local `data/corpus_articles.csv` contient 5 935 articles publiés de Wikinews en français, datés du 30 mai 2011 au 21 février 2026. Il dépasse le minimum de 5 000 textes demandé. Il provient du fichier de collecte interrompue `corpus_articles.csv.partial`; il faut donc le traiter comme non exhaustif, et non comme l’archive complète de Wikinews. Les deux fichiers sont conservés.
+| Exigence du sujet | Réalisation |
+|---|---|
+| Corpus daté ≥ 5 000 textes, collecté légalement | Wikinews FR via l'API MediaWiki (CC BY 2.5 / CC BY-SA 4.0) |
+| Base de référence | LDA (Gensim, K = 20) |
+| Modèle avancé | BERTopic : MiniLM multilingue → UMAP → HDBSCAN → c-TF-IDF |
+| Nommage LLM + validation humaine | Qwen2.5-1.5B-Instruct en local, grille humaine (clarté 1 à 5) |
+| Modèle dynamique | `topics_over_time` par année, parts mensuelles et annuelles |
+| Détecteur d'émergence | part ≥ 3 %, ≥ 1,5 × moyenne des 3 mois précédents, 2 mois consécutifs, ≥ 3 articles |
+| Évaluation | C_v, NPMI, diversité, évaluation humaine, précision manuelle des alertes |
+| Ablation / sensibilité | prétraitement BERTopic, K et vocabulaire LDA, seuils de la règle |
+| Stabilité | 4 graines + 4 variantes d'hyperparamètres (ARI, alertes retrouvées) |
 
-Le CSV contient les champs `date`, `title`, `text`, `source`, `url`, `license`, `page_id` et `revision_timestamp`. Les URLs et licences sont gardées pour l’attribution. Avant toute redistribution, vérifier les conditions de Wikinews pour chaque période de publication.
+## Contenu
 
-## Exécution
-
-Installer les dépendances depuis `requirements.txt`, puis ouvrir et exécuter le notebook de haut en bas depuis Jupyter. Le notebook cherche le dossier du projet à partir de son répertoire ou de ses parents. Il utilise le modèle multilingue `paraphrase-multilingual-MiniLM-L12-v2`; la première exécution doit pouvoir le télécharger. Le vocabulaire de LDA est plafonné à 1 000 termes pour limiter le temps CPU.
-
-Pour relancer la collecte depuis Wikinews :
-
-```powershell
-python sujet4/collect_wikinews.py --output sujet4/data/corpus_articles.csv
+```
+notebooks/Sujet4_Themes_et_tendances.ipynb   notebook exécuté de haut en bas (livrable)
+analysis.py                                  fonctions réutilisables (prétraitement, métriques, règle, stabilité)
+collect_wikinews.py                          collecte et nettoyage des articles (API MediaWiki)
+test_analysis.py, test_collect_wikinews.py   tests unitaires (python -m unittest)
+data/corpus_articles.csv                     corpus utilisé (date, titre, texte, URL, licence…)
+data/evaluation_humaine.csv                  validation humaine des noms LLM et notes de clarté
+data/episodes_annotes.csv                    vérification manuelle des alertes d'émergence
+figures/, resultats/                         figures et tableaux produits par le notebook
+docs/article.pdf (+ article.html, source)    article de 6 pages (livrable)
+docs/FICHE_ORAL.md                           fiche de révision pour l'oral
 ```
 
-La collecte complète peut durer longtemps. `--max-pages 100` permet de récupérer un petit échantillon, qui ne convient pas à l’analyse finale.
+## Exécuter
 
-## Points à finaliser dans le rapport
+```powershell
+pip install -r requirements.txt
+python -m unittest                      # 24 tests
+jupyter nbconvert --to notebook --execute --inplace notebooks/Sujet4_Themes_et_tendances.ipynb
+```
 
-- Vérifier que toutes les cellules du notebook terminent sur la machine de travail et conserver les sorties obtenues.
-- Lire et annoter la grille humaine de 30 thèmes générée dans `data/evaluation_humaine.csv` après exécution.
-- Commenter les exemples d’articles derrière les thèmes émergents, les erreurs de regroupement et les limites liées à la couverture non exhaustive de Wikinews.
+Le notebook tourne sur CPU. Au premier lancement il télécharge le modèle d'embeddings
+`paraphrase-multilingual-MiniLM-L12-v2` (≈ 0,5 Go) et le LLM `Qwen/Qwen2.5-1.5B-Instruct` (≈ 3 Go). Les embeddings
+et les noms produits par le LLM sont mis en cache (`data/embeddings_*.npy`, `resultats/libelles_llm.csv`) ; le
+décodage du LLM est glouton, donc les noms régénérés sont identiques.
+
+## Recollecter le corpus
+
+```powershell
+python collect_wikinews.py --output data/corpus_articles.csv --raw-output data/raw_pages.jsonl   # ≈ 25 min
+python collect_wikinews.py --from-raw data/raw_pages.jsonl --output data/corpus_articles.csv     # hors ligne
+```
+
+L'API renvoie les pages par ordre alphabétique de titre : une collecte interrompue n'est donc **pas** un
+échantillon représentatif (c'était le cas de la première version de ce projet). Wikinews étant un site vivant, une
+nouvelle collecte peut différer légèrement du corpus fourni.
+
+## Données et licences
+
+Articles publiés de [Wikinews en français](https://fr.wikinews.org) : CC BY 2.5 avant le 2 janvier 2025,
+CC BY-SA 4.0 ensuite ([droits d'auteur](https://fr.wikinews.org/wiki/Wikinews:Droit_d%27auteur)). Chaque ligne du
+corpus garde l'URL de l'article pour l'attribution. Le corpus ne contient que des contenus publics.
