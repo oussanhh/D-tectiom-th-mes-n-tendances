@@ -11,3 +11,4 @@ data/*.partial
 
 # Document de l'enseignant (non redistribué)
 docs/Projets_5IA_SD.pdf
+data/RELECTURE_*.xlsx
