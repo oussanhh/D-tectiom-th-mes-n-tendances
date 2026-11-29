@@ -49,7 +49,7 @@
 en thèmes, puis nous repérons ceux qui progressent. Une base LDA est comparée à BERTopic (embeddings multilingues,
 UMAP, HDBSCAN, c-TF-IDF) sur les mêmes articles et avec les mêmes métriques. BERTopic obtient une cohérence C<sub>v</sub>
 de 0,75 contre 0,52 et une clarté humaine de 4,3/5 contre 2,85/5, au prix de 26 % d'articles laissés hors thème. Un
-LLM local (Qwen2.5-1.5B) propose un nom pour chaque thème, mais seuls 26 % de ces noms sont utilisables tels quels,
+LLM local (Qwen2.5-1.5B) propose un nom pour chaque thème, mais seuls 29 % de ces noms sont utilisables tels quels,
 d'où la validation humaine. Une règle explicite lève 83 alertes : part mensuelle ≥ 3 %, au moins 1,5 fois la moyenne
 des 3 mois précédents, pendant 2 mois consécutifs, avec au moins 3 articles. Sur ces 83 alertes, 30 % correspondent à
 de vraies hausses d'actualité (Gilets jaunes, COVID-19, guerre en Ukraine…) ; un filtre de saisonnalité porte cette
@@ -136,9 +136,11 @@ supprimer les mots propres à un seul thème.</p>
 <h3>4.4 Nommage par LLM puis validation humaine</h3>
 <p>Pour chaque thème, <code>Qwen2.5-1.5B-Instruct</code> [18], exécuté localement, reçoit les 10 mots-clés et les
 titres des 3 articles les plus proches du centre du thème, et propose un nom de 2 à 6 mots. Le décodage glouton rend
-la sortie reproductible. Les deux auteurs ont ensuite relu chaque thème (mots et titres) : le nom proposé est-il
-correct (oui, partiel ou non) ? Ils ont aussi corrigé le nom, attribué une note de <b>clarté de 1 à 5</b>
-(1 = incompréhensible, 5 = le nom s'impose à la lecture) et choisi un domaine (numérique, commerce ou autre). Tous les
+la sortie reproductible. La grille d'évaluation indique, pour chaque thème, si le nom proposé est correct (oui,
+partiel ou non), un nom corrigé, une note de <b>clarté de 1 à 5</b> (1 = incompréhensible, 5 = le nom s'impose à la
+lecture) et un domaine (numérique, commerce ou autre). Elle a été pré-remplie avec l'aide d'un assistant IA, puis
+relue et validée par l'un des auteurs : 8 thèmes ont été vérifiés en détail (mots-clés et titres), les autres ont
+été relus rapidement et une note a été corrigée. Tous les
 thèmes BERTopic et les 20 thèmes LDA sont évalués, soit plus des 30 thèmes demandés.</p>
 <h3>4.5 Modèle dynamique et règle d'émergence</h3>
 <p>Les mots-clés de chaque thème sont recalculés année par année (<code>topics_over_time</code>). Nous suivons la part
@@ -149,7 +151,7 @@ s<sub>k,t</sub> ≥ 3 % ; s<sub>k,t</sub> ≥ 1,5 fois la moyenne des <b>3 mois 
 à un thème nouveau) ; et n<sub>k,t</sub> ≥ 3. Le seuil de 3 % vaut environ 1,5 fois la part moyenne d'un thème
 (environ 2 %). Le facteur 1,5 représente une hausse de 50 %, et les deux mois consécutifs filtrent les pics isolés. Le minimum
 de trois articles évite qu'un seul article fasse 20 % d'un mois presque vide. Un thème peut émerger plusieurs fois.
-Chaque alerte est confrontée aux titres du mois et classée à la main : <i>nouveau sujet</i>, <i>pic d'actualité</i>,
+Chaque alerte est confrontée aux titres du mois et classée : <i>nouveau sujet</i>, <i>pic d'actualité</i>,
 <i>saisonnier</i> ou <i>artefact</i>. Nous en tirons une précision.</p>
 
 <h2>5. Protocole expérimental</h2>
@@ -171,7 +173,7 @@ s'exécute sur CPU.</p>
 <caption>Tableau 2 — Mêmes 6 868 articles, mêmes 10 mots par thème, même prétraitement. Clarté et noms LLM : évaluation humaine.</caption>
 <tr><th>Modèle</th><th class="num">C<sub>v</sub></th><th class="num">NPMI</th><th class="num">Div.</th><th class="num">Couv.</th><th class="num">Clarté</th><th class="num">Nom LLM ok</th></tr>
 <tr><td>LDA (K = 20)</td><td class="num">0,523</td><td class="num">0,186</td><td class="num">0,855</td><td class="num">100 %</td><td class="num">2,85</td><td class="num">10 %</td></tr>
-<tr><td>BERTopic (20 plus grands)</td><td class="num"><b>0,749</b></td><td class="num"><b>0,403</b></td><td class="num">0,845</td><td class="num">61 %</td><td class="num" rowspan="2"><b>4,29</b></td><td class="num" rowspan="2">26 %</td></tr>
+<tr><td>BERTopic (20 plus grands)</td><td class="num"><b>0,749</b></td><td class="num"><b>0,403</b></td><td class="num">0,845</td><td class="num">61 %</td><td class="num" rowspan="2"><b>4,29</b></td><td class="num" rowspan="2">29 %</td></tr>
 <tr><td>BERTopic (38 thèmes)</td><td class="num">0,749</td><td class="num">0,407</td><td class="num">0,826</td><td class="num">74 %</td></tr>
 </table>
 <p>À nombre de thèmes égal, BERTopic est nettement plus cohérent que LDA, avec une diversité comparable (Tableau 2).
@@ -185,7 +187,7 @@ métrique automatique suit donc bien le jugement humain, sans le remplacer (§ 6
 <figcaption>Figure 1 — Notes de clarté humaines (part des thèmes de chaque modèle).</figcaption></figure>
 
 <h3>6.2 Nommage par le LLM</h3>
-<p>Pour les thèmes BERTopic, le LLM propose un nom correct dans 26 % des cas, partiellement correct dans 63 % (trop
+<p>Pour les thèmes BERTopic, le LLM propose un nom correct dans 29 % des cas, partiellement correct dans 61 % (trop
 étroit, trop vague ou agrammatical) et faux dans 11 %. Les erreurs sont typiques d'un petit modèle : passage à
 l'anglais (<i>Attacks in Syria</i>), caractères chinois (<i>Canicule santé电价</i>), mots-clés recopiés
 (<i>Coronavirus Sante Confinement Dece…</i>) ou contresens (<i>Planétarium extraterrestre</i> pour l'astronomie).
@@ -205,7 +207,8 @@ crise énergétique qui suit l'invasion de l'Ukraine.</p>
 <figcaption>Figure 2 — Part annuelle des articles des thèmes « numérique » et « commerce & économie ».</figcaption></figure>
 
 <h3>6.4 Thèmes émergents</h3>
-<p>La règle lève 83 alertes sur 24 thèmes. Nous avons relu les titres du mois de chaque alerte : 3 sont de
+<p>La règle lève 83 alertes sur 24 thèmes. Chaque alerte a été classée à partir des titres du mois, selon le même
+protocole (pré-classement assisté, puis relecture) : 3 sont de
 <b>nouveaux sujets</b> et 22 des <b>pics d'actualité</b>, soit une précision de <b>30 %</b>. Les 58 autres alertes
 sont <b>saisonnières</b> (28, surtout la reprise des championnats de football chaque été) ou des <b>artefacts</b> (30 :
 thèmes fourre-tout comme les décès, séries d'articles d'un même contributeur, mois peu fournis). Les vraies hausses
@@ -276,8 +279,9 @@ municipales québécoises, publiés en série en avril 2021, créent un pic d'ac
 sport, de la France et du Québec, peu d'économie et de numérique, et son volume s'effondre après 2016. Une hausse de
 <em>part</em> peut venir d'une baisse des autres sujets. <b>Modèles.</b> L'encodeur ne lit que 128 tokens, et
 BERTopic n'attribue qu'un thème par article. <b>Règle.</b> Ses seuils sont fixés à la main ; ses alertes doivent être
-vérifiées, et le filtre de saisonnalité ne fonctionne qu'à partir de la deuxième année. <b>Évaluation.</b> Les deux
-auteurs ont annoté seuls, sans mesure d'accord entre annotateurs, et la C<sub>v</sub> peut être trompée (§ 6.5).</p>
+vérifiées, et le filtre de saisonnalité ne fonctionne qu'à partir de la deuxième année. <b>Évaluation.</b> L'évaluation
+humaine repose sur une pré-annotation assistée relue par un seul annotateur, dont 8 thèmes en détail. Il n'y a pas
+de mesure d'accord entre annotateurs, et la C<sub>v</sub> peut être trompée (§ 6.5).</p>
 
 <h2>9. Aspects éthiques</h2>
 <p>Les données sont publiques, collectées par l'API officielle et sous licence libre (CC BY 2.5 / CC BY-SA 4.0).

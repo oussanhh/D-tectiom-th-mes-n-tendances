@@ -1,0 +1,1049 @@
+\documentclass[12pt,a4paper]{report}
+
+% --- Encodage et langue ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,french]{babel}
+
+% --- Mise en page ---
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{caption}
+% --- Polices : Palatino pour le texte et les maths, Helvetica pour les titres ---
+\usepackage{amsmath}
+\usepackage{lmodern}                 % police à chasse fixe (code)
+\usepackage{newpxtext,newpxmath}     % Palatino (texte + mathématiques)
+\usepackage[scaled=0.92]{helvet}     % sans empattement pour les titres
+\usepackage{microtype}               % meilleure justification
+\usepackage{setspace}
+\setstretch{1.12}                    % interligne légèrement aéré
+\usepackage{tikz}                    % décor de la page de garde
+
+\definecolor{accent}{RGB}{37,99,235}
+\definecolor{accentdark}{RGB}{23,50,120}
+\definecolor{accentlight}{RGB}{226,236,253}
+\definecolor{codebg}{RGB}{245,247,250}
+\definecolor{codekw}{RGB}{37,99,235}
+\definecolor{codecmt}{RGB}{110,120,130}
+
+% --- Style des extraits de code ---
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecmt}\itshape,
+  stringstyle=\color{teal},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=8pt,
+  frame=single, rulecolor=\color{gray!30},
+  breaklines=true, showstringspaces=false,
+  captionpos=b, xleftmargin=14pt, framexleftmargin=14pt,
+}
+
+% --- En-têtes / pieds de page ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Détection de thèmes et de tendances émergentes}
+\fancyhead[R]{\small \nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\headheight}{15pt}
+
+% --- Mise en page professionnelle : aucun paragraphe coupé entre deux pages ---
+% Un paragraphe n'est jamais coupé : s'il ne tient pas en bas de page, il passe
+% entier sur la page suivante. Pas de ligne seule en haut ou en bas de page.
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\interlinepenalty=10000
+\postdisplaypenalty=10000
+\raggedbottom
+
+% --- Couleur bleue pour les titres (axes) ---
+\usepackage{sectsty}
+\chapterfont{\sffamily\bfseries\color{accentdark}}
+\sectionfont{\sffamily\bfseries\color{accent}}
+\subsectionfont{\sffamily\bfseries\color{accent}}
+
+% --- Empêche qu'une section (titre + texte + figure) soit coupée entre 2 pages :
+%     \needspace{9cm} saute à la page suivante seulement s'il reste moins de 9 cm.
+\usepackage{needspace}
+
+% --- Figure centrée avec légende ---
+% Usage : \screenshot[largeur]{fichier.png}{Légende de la figure}
+\newcommand{\screenshot}[3][0.88]{%
+  \begin{figure}[H]\centering
+    \includegraphics[width=#1\textwidth]{#2}
+    \caption{#3}
+  \end{figure}}
+
+% --- Raccourcis ---
+\newcommand{\Cv}{$C_v$}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\usepackage[hidelinks]{hyperref}
+
+% --- Chaque partie démarre sur une nouvelle page s'il ne reste pas assez de place :
+%     un titre n'est jamais laissé seul en bas de page, et une section courte n'est
+%     pas coupée entre deux pages.
+\let\origsection\section
+\renewcommand{\section}{\needspace{0.33\textheight}\origsection}
+\let\origsubsection\subsection
+\renewcommand{\subsection}{\needspace{0.25\textheight}\origsubsection}
+
+\begin{document}
+
+% ======================================================================
+% PAGE DE GARDE
+% ======================================================================
+\begin{titlepage}
+    % --- Décor : bandeau bleu à gauche et bande claire en bas de page ---
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[accentdark] (current page.north west) rectangle ([xshift=1.1cm]current page.south west);
+        \fill[accent] ([xshift=1.1cm]current page.north west) rectangle ([xshift=1.35cm]current page.south west);
+        \fill[accentlight] ([xshift=1.35cm]current page.south west) rectangle ([yshift=1.4cm]current page.south east);
+    \end{tikzpicture}
+    \centering
+
+    % --- En-tête avec les logos ---
+    \noindent
+    \begin{minipage}[t]{0.5\textwidth}
+        \begin{flushleft}
+            \IfFileExists{emsilogo.jpeg}{%
+              \includegraphics[width=0.8\linewidth]{emsilogo.jpeg}}{}
+        \end{flushleft}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \begin{flushright}
+            \IfFileExists{honorislogo.jpeg}{%
+              \includegraphics[width=0.5\linewidth]{honorislogo.jpeg}}{}
+        \end{flushright}
+    \end{minipage}
+
+    \vspace{1.2cm}
+
+    % --- Type de document ---
+    {\sffamily\bfseries\LARGE\color{accentdark} RAPPORT DE PROJET\par}
+    \vspace{0.35cm}
+    {\sffamily\large\color{gray!70!black} Module : Traitement Automatique du Langage Naturel (TALN)\par}
+    \vspace{0.1cm}
+    {\sffamily\large\color{gray!70!black} 5\textsuperscript{e} année --- Intelligence Artificielle \& Science des Données\par}
+
+    \vspace{1cm}
+    {\color{accent}\rule{0.3\textwidth}{1.5pt}\par}
+    \vspace{0.7cm}
+
+    % --- Titre ---
+    {\sffamily\Large\color{gray!70!black} Sous le thème\par}
+    \vspace{0.6cm}
+    {\sffamily\bfseries\Huge\color{accentdark} Détection de thèmes\\[0.25cm] et de tendances émergentes\par}
+    \vspace{0.7cm}
+    {\sffamily\large\color{accent} Sujet 4 --- LDA, BERTopic, nommage par modèle de langage\\[0.1cm]
+     et détection de tendances sur Wikinews en français\par}
+
+    \vspace{0.7cm}
+    {\color{accent}\rule{0.3\textwidth}{1.5pt}\par}
+
+    \vfill
+
+    % --- Informations ---
+    \colorbox{accentlight}{%
+      \begin{minipage}{0.95\textwidth}
+        \vspace{0.4cm}
+        \sffamily
+        \renewcommand{\arraystretch}{1.55}%
+        \begin{tabular}{@{\hspace{0.6cm}}l@{\hspace{0.8cm}}l}
+            \textcolor{accentdark}{\textbf{Établissement}}    & École Marocaine des Sciences de l'Ingénieur, Rabat \\
+            \textcolor{accentdark}{\textbf{Filière}}          & Intelligence Artificielle \& Science des Données \\
+            \textcolor{accentdark}{\textbf{Réalisé par}}      & Elmir Abdellah et Kelmous Soufiane \\
+            \textcolor{accentdark}{\textbf{Encadrant}}        & Pr.~Idriss BARBARA \\
+            \textcolor{accentdark}{\textbf{Année académique}} & 2026/2027 \\
+        \end{tabular}
+        \vspace{0.4cm}
+      \end{minipage}}
+
+    \vspace{0.9cm}
+\end{titlepage}
+
+% ======================================================================
+% PAGES LIMINAIRES
+% ======================================================================
+\pagenumbering{roman}
+
+\chapter*{Remerciements}
+\markboth{Remerciements}{}
+Nous remercions le Pr.~Idriss BARBARA pour l'encadrement du module de Traitement Automatique du Langage
+Naturel et pour la proposition de ce sujet, qui nous a permis de mettre en pratique, sur un vrai corpus,
+l'ensemble de la chaîne d'un projet de TALN : collecte des données, modélisation, évaluation et analyse
+critique des résultats. Nous remercions également la communauté de Wikinews, dont les articles publiés
+sous licence libre constituent le corpus de ce travail.
+
+\chapter*{Résumé}
+\markboth{Résumé}{}
+Ce projet regroupe automatiquement, sans aucune étiquette, 6\,868 articles d'actualité de Wikinews en
+français (décembre 2012 -- décembre 2025) en thèmes, puis repère les thèmes qui apparaissent ou progressent
+dans le temps. Une base de référence LDA est comparée au modèle avancé BERTopic (embeddings de phrases
+multilingues, réduction de dimension UMAP, regroupement HDBSCAN et description c-TF-IDF), sur les mêmes
+articles et avec les mêmes métriques. BERTopic obtient une cohérence \Cv{} de 0,75 contre 0,52 pour LDA et
+une clarté jugée par un humain de 4,3/5 contre 2,85/5, au prix de 26\,\% d'articles laissés hors thème.
+Un modèle de langage exécuté en local (Qwen2.5-1.5B-Instruct) propose un nom pour chaque thème ; seuls
+29\,\% de ces noms sont utilisables tels quels, ce qui justifie la validation humaine. Une règle statistique
+explicite (part mensuelle d'au moins 3\,\%, au moins 1,5 fois la moyenne des trois mois précédents, deux
+mois consécutifs, au moins trois articles) lève 83 alertes. Leur vérification montre que 30\,\% sont de
+vraies hausses d'actualité (Gilets jaunes, COVID-19, guerre en Ukraine, dissolution de 2024) ; un filtre de
+saisonnalité porte cette précision à 36\,\%. Les alertes sont stables d'une graine aléatoire à l'autre
+(environ 90\,\% retrouvées), mais le découpage fin en thèmes dépend des hyperparamètres. Dans ce corpus, la
+part du numérique progresse récemment : environ 1\,\% des articles avant 2022, plus de 4\,\% en 2023--2025.
+
+\medskip
+\noindent\textbf{Mots-clés :} modélisation thématique, LDA, BERTopic, embeddings de phrases, détection de
+tendances, modèle de langage, évaluation humaine, stabilité.
+
+\begin{otherlanguage}{english}
+\section*{Abstract}
+This project clusters, without any labels, 6,868 French news articles from Wikinews (December 2012 --
+December 2025) into topics and detects the topics that appear or grow over time. An LDA baseline is
+compared with BERTopic (multilingual sentence embeddings, UMAP, HDBSCAN and c-TF-IDF) on the same articles
+with the same metrics. BERTopic reaches a $C_v$ coherence of 0.75 versus 0.52 and a human clarity score of
+4.3/5 versus 2.85/5, at the cost of 26\% unassigned articles. A local language model (Qwen2.5-1.5B-Instruct)
+proposes topic names; only 29\% are usable as such, which motivates human validation. An explicit statistical
+rule raises 83 alerts, 30\% of which are genuine news surges (36\% with a seasonality filter). Alerts are
+stable across random seeds (about 90\% recovered), while the fine-grained topic split depends on
+hyperparameters.
+
+\medskip
+\noindent\textbf{Keywords:} topic modeling, LDA, BERTopic, sentence embeddings, trend detection, LLM topic
+labeling, human evaluation, stability.
+\end{otherlanguage}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+% ======================================================================
+% INTRODUCTION GÉNÉRALE
+% ======================================================================
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{}
+
+\section*{Contexte}
+Chaque jour, des milliers d'articles d'actualité sont publiés. Pour un service de veille, une rédaction ou
+un analyste, deux questions reviennent sans cesse : \emph{de quoi parle-t-on ?} et \emph{qu'est-ce qui
+monte ?} Y répondre à la main est impossible à grande échelle, et les catégories définies à l'avance
+(politique, sport, économie\ldots) sont trop grossières et ne voient pas apparaître les sujets nouveaux.
+La \emph{modélisation thématique} (\emph{topic modeling}) répond à ce besoin : elle regroupe automatiquement
+des textes par sujet, \emph{sans étiquettes}, et décrit chaque groupe par ses mots les plus
+caractéristiques.
+
+\section*{Problématique}
+Notre sujet (sujet~4 du cahier des charges) est formulé ainsi : \og Sans étiquettes, le système regroupe
+des milliers de textes datés par thème et repère les thèmes qui apparaissent ou progressent récemment \fg{}.
+Nous précisons cette problématique en trois questions de recherche :
+\begin{description}[leftmargin=1.2cm]
+  \item[(Q1)] À données, prétraitement et métriques identiques, un modèle fondé sur des embeddings de
+  phrases (BERTopic) produit-il des thèmes plus cohérents, plus divers et plus lisibles qu'une base
+  probabiliste classique (LDA) ?
+  \item[(Q2)] Une règle statistique \emph{explicite} peut-elle signaler des thèmes émergents que l'on peut
+  vérifier article par article ? Quels thèmes progressent, en particulier dans les domaines du numérique et
+  du commerce ?
+  \item[(Q3)] Ces résultats sont-ils stables lorsque l'on change la graine aléatoire ou les
+  hyperparamètres ?
+\end{description}
+
+\section*{Objectifs et livrables}
+Conformément au cahier des charges, le projet comprend : (i) un corpus daté d'au moins 5\,000 textes
+collecté légalement ; (ii) une base de référence (LDA) et un modèle avancé (BERTopic) comparés sur les
+mêmes données avec les mêmes métriques ; (iii) un nommage des thèmes par un modèle de langage suivi d'une
+validation humaine ; (iv) un volet avancé composé d'un modèle de thèmes dynamique, d'un détecteur de thèmes
+émergents fondé sur une règle statistique explicite et d'une étude de stabilité sur plusieurs graines et
+plusieurs hyperparamètres ; (v) une évaluation par la cohérence \Cv, la diversité, une évaluation humaine
+d'au moins 30 thèmes (clarté de 1 à 5) et la stabilité entre exécutions ; (vi) au moins une étude
+d'ablation ou de sensibilité et une analyse des erreurs. Les livrables sont un notebook Jupyter exécuté de
+haut en bas sans erreur, un article de sept pages au plus, et le présent rapport, qui détaille l'ensemble
+de la démarche.
+
+\section*{Organisation du rapport}
+Le chapitre~\ref{chap:etat} présente le contexte scientifique et l'état de l'art. Le
+chapitre~\ref{chap:donnees} décrit la collecte et le nettoyage du corpus. Le chapitre~\ref{chap:methode}
+détaille la méthodologie : prétraitement, modèles, métriques, nommage, règle d'émergence et protocole de
+stabilité. Le chapitre~\ref{chap:resultats} présente les expériences et les résultats, le
+chapitre~\ref{chap:erreurs} l'analyse des erreurs, et le chapitre~\ref{chap:limites} les limites et les
+aspects éthiques. Une conclusion générale et des perspectives terminent le rapport.
+
+% ======================================================================
+% CHAPITRE 1 : CONTEXTE ET ÉTAT DE L'ART
+% ======================================================================
+\chapter{Contexte et état de l'art}
+\label{chap:etat}
+
+\section{La modélisation thématique}
+Un \emph{thème} (\emph{topic}) est un groupe de documents qui parlent de la même chose, décrit par une
+liste de mots caractéristiques, par exemple \og internet, google, utilisateurs, réseaux sociaux \fg{}. La
+modélisation thématique est une tâche \emph{non supervisée} : aucun document n'est étiqueté à l'avance, et
+c'est l'algorithme qui découvre les groupes. Deux grandes familles de méthodes existent : les modèles
+probabilistes, qui travaillent sur les comptes de mots, et les modèles fondés sur des représentations
+vectorielles du sens (\emph{embeddings}).
+
+\section{Les modèles probabilistes : LDA}
+\emph{Latent Dirichlet Allocation} (LDA)~\cite{blei2003} est le modèle de référence. Il suppose un
+processus génératif : chaque document $d$ possède une distribution de thèmes
+$\theta_d \sim \mathrm{Dir}(\alpha)$ ; chaque thème $k$ possède une distribution de mots
+$\phi_k \sim \mathrm{Dir}(\eta)$ ; chaque mot d'un document est obtenu en tirant un thème
+$z \sim \mathrm{Mult}(\theta_d)$, puis un mot $w \sim \mathrm{Mult}(\phi_z)$. L'apprentissage inverse ce
+processus : à partir des seuls comptes de mots, il estime $\theta$ et $\phi$. L'inférence variationnelle en
+ligne~\cite{hoffman2010} permet de traiter des milliers de documents. Les modèles de thèmes
+dynamiques~\cite{blei2006} font évoluer ces distributions dans le temps.
+
+LDA est interprétable et couvre tous les documents (chaque document est un mélange de thèmes), mais il a
+deux limites importantes : il repose sur un \emph{sac de mots}, qui ignore l'ordre des mots et les
+synonymes (\og voiture \fg{} et \og automobile \fg{} sont deux mots différents), et il impose de fixer le
+nombre de thèmes $K$ à l'avance.
+
+\section{Les modèles fondés sur des embeddings : BERTopic}
+Les modèles de type Sentence-BERT~\cite{reimers2019} transforment une phrase ou un court texte en un vecteur
+dense, de sorte que deux textes de même sens aient des vecteurs proches (similarité cosinus élevée), même
+sans mots communs. La version multilingue obtenue par distillation~\cite{reimers2020} traite le français.
+BERTopic~\cite{grootendorst2022} exploite ces vecteurs en quatre étapes : (1) calcul des embeddings ;
+(2) réduction de dimension avec UMAP~\cite{mcinnes2018}, qui conserve la structure de voisinage ;
+(3) regroupement par densité avec HDBSCAN~\cite{campello2013}, qui détermine seul le nombre de groupes et
+laisse les points isolés hors thème ; (4) description de chaque groupe par un TF-IDF calculé par classe
+(c-TF-IDF). BERTopic capte mieux le sens que LDA, mais un document n'appartient qu'à un seul thème et le
+résultat dépend des réglages d'UMAP et de HDBSCAN.
+
+\section{Détection de thèmes émergents}
+La détection et le suivi de sujets (\emph{Topic Detection and Tracking}, TDT)~\cite{allan2002} et la
+détection de rafales (\emph{bursts})~\cite{kleinberg2002} cherchent les hausses anormales de fréquence
+dans un flux de documents. Les approches vont de règles à seuils à des modèles d'états cachés. Nous
+retenons une règle à seuils, demandée par le sujet : elle est moins sophistiquée, mais chaque alerte peut
+être justifiée par des chiffres et vérifiée à la main.
+
+\section{Évaluation des thèmes}
+La lecture humaine reste la référence pour juger un thème~\cite{chang2009}. Parmi les mesures automatiques,
+la NPMI~\cite{bouma2009,lau2014} et la \Cv~\cite{roder2015} mesurent si les mots d'un thème apparaissent
+ensemble ; ce sont les mesures les plus corrélées au jugement humain dans l'étude de Röder et al. La
+diversité~\cite{dieng2020} pénalise les thèmes redondants. Ces métriques sont toutefois
+discutées~\cite{hoyle2021}, ce qui justifie de les compléter par une évaluation humaine. Enfin, l'indice
+de Rand ajusté (ARI)~\cite{hubert1985} compare deux partitions des mêmes documents et sert à mesurer la
+stabilité.
+
+% ======================================================================
+% CHAPITRE 2 : DONNÉES
+% ======================================================================
+\chapter{Données}
+\label{chap:donnees}
+
+\section{Source et collecte}
+Le corpus est construit à partir de \textbf{Wikinews en français} (\url{https://fr.wikinews.org}), un site
+d'actualité collaboratif de la fondation Wikimédia. Nous récupérons tous les articles de la catégorie
+\og Article publié \fg{} via l'API MediaWiki publique, soit 8\,692 pages (script
+\code{collect\_wikinews.py}, environ 25 minutes). Pour chaque article, nous conservons la date de
+publication, le titre, le texte, l'URL, la licence, l'identifiant de page et l'horodatage de révision.
+
+Ce corpus a été choisi parce qu'il est daté, rédigé en français, couvre plus de dix ans d'actualité
+générale et peut être collecté \textbf{légalement} : l'API est publique et les articles sont publiés sous
+licence libre (CC~BY~2.5 avant le 2 janvier 2025, CC~BY-SA~4.0 ensuite~\cite{wikinews}). L'URL de chaque
+article est conservée pour l'attribution.
+
+\section{Un biais de collecte corrigé}
+L'API renvoie les pages d'une catégorie \textbf{par ordre alphabétique de titre}. La première version du
+projet reposait sur une collecte interrompue de 5\,935 articles : elle ne contenait que des titres allant
+de \og A \fg{} à \og Ma\ldots{} \fg{}, dont 2\,693 (45\,\%) commençant par la lettre C, essentiellement des
+articles \og Championnat\ldots{} \fg{}. Un tel échantillon n'est pas représentatif et aurait faussé toute
+l'analyse temporelle. Nous avons donc réalisé une collecte \textbf{complète}. Le collecteur gère aussi la
+pagination des catégories renvoyées par l'API (sans quoi un article publié pouvait perdre sa catégorie et
+être écarté), et il sauvegarde les pages brutes afin de pouvoir reconstruire le corpus hors ligne.
+
+\section{Nettoyage}
+Le wikitexte est converti en texte brut avec \code{mwparserfromhell}. Nous supprimons :
+\begin{itemize}[noitemsep]
+  \item les \textbf{tableaux} (scores, classements), y compris ceux construits par des modèles wiki ;
+  \item les balises HTML de mise en forme et les tableaux HTML de navigation ;
+  \item les sections \og Sources \fg{}, \og Voir aussi \fg{}, \og Liens externes \fg{} et les références.
+\end{itemize}
+Les textes de moins de 200 caractères sont écartés : les articles de résultats sportifs qui n'étaient
+qu'un tableau disparaissent ainsi. Un filet de sécurité retire enfin les quelques résidus de balisage
+restants (balises de titre, attributs de style, couleurs) dans 260 articles. Il reste 6\,883 articles
+valides, dont \textbf{6\,868 publiés dans la période d'étude} (décembre 2012 -- décembre 2025) : avant
+décembre 2012, la catégorie ne contient que quelques articles isolés, et l'année 2026 est incomplète.
+
+\section{Description du corpus}
+Les articles sont courts (121 mots en médiane, 186 en moyenne) ; 6\,628 sont sous CC~BY~2.5 et 240 sous
+CC~BY-SA~4.0. Le tableau~\ref{tab:annees} et la figure~\ref{fig:volume} montrent un volume très
+déséquilibré dans le temps.
+
+\begin{table}[H]
+\centering
+\caption{Nombre d'articles par année (décembre 2012 : 75 articles).}
+\label{tab:annees}
+\begin{tabular}{*{7}{c}}
+\toprule
+2013 & 2014 & 2015 & 2016 & 2017 & 2018 & 2019 \\
+\midrule
+1\,181 & 777 & 1\,033 & 694 & 518 & 357 & 372 \\
+\midrule
+2020 & 2021 & 2022 & 2023 & 2024 & 2025 & \\
+\midrule
+507 & 337 & 285 & 300 & 192 & 240 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\screenshot[0.95]{fig1_volume_longueur.png}{Articles publiés par mois (à gauche) et longueur des articles en mots (à droite).\label{fig:volume}}
+
+Ce déséquilibre est essentiel pour l'analyse temporelle. En 2013, un mois compte environ 100 articles et une
+part de 3\,\% représente donc 3 articles ; en 2024, avec environ 16 articles par mois, la même part
+représente moins d'un article. Une hausse de part est donc beaucoup plus facile à atteindre dans les
+années récentes, ce qui nous conduira à ajouter un nombre minimal d'articles à la règle d'émergence.
+
+% ======================================================================
+% CHAPITRE 3 : MÉTHODOLOGIE
+% ======================================================================
+\chapter{Méthodologie}
+\label{chap:methode}
+
+\section{Vue d'ensemble}
+La chaîne de traitement est la suivante : collecte et nettoyage $\rightarrow$ prétraitement commun
+$\rightarrow$ deux modèles de thèmes (LDA et BERTopic) $\rightarrow$ évaluation automatique et humaine
+$\rightarrow$ suivi temporel et détection des thèmes émergents $\rightarrow$ ablation, sensibilité et
+stabilité. Toutes les sources d'aléatoire sont fixées par la graine 42 (NumPy, PyTorch, UMAP, LDA), et les
+fonctions réutilisables sont regroupées dans \code{analysis.py}, couvert par 24 tests unitaires.
+
+\section{Prétraitement commun}
+Le document analysé est le titre suivi du texte, car le titre résume souvent le sujet. Pour les
+représentations en mots, nous appliquons les étapes suivantes :
+\begin{enumerate}[noitemsep]
+  \item mise en minuscules et suppression des accents (\og économie \fg{} devient \og economie \fg{}) ;
+  \item découpage en mots d'au moins deux lettres ; chiffres et apostrophes séparent les mots, ce qui
+  traite les élisions (\og l'entreprise \fg{} donne \og entreprise \fg{}) ;
+  \item suppression des \textbf{mots vides} (le, de, est, qui\ldots) et de mots \textbf{génériques de
+  dépêche} (selon, a déclaré, jours, mois, premier\ldots), qui apparaissent dans tous les thèmes ;
+  \item ajout des \textbf{bigrammes}, c'est-à-dire des paires de mots consécutifs (\og etats-unis \fg{},
+  \og intelligence artificielle \fg{}).
+\end{enumerate}
+Le \textbf{même vectoriseur} est utilisé pour LDA, pour la description des thèmes BERTopic et pour les
+métriques. C'est indispensable : sinon, les scores compareraient des prétraitements et non des modèles.
+
+\section{Base de référence : LDA}
+Nous utilisons l'implémentation Gensim de LDA avec $K = 20$ thèmes, un vocabulaire de 5\,000 termes
+(\code{min\_df} = 5, c'est-à-dire présents dans au moins 5 articles, et \code{max\_df} = 0,85, présents dans
+moins de 85\,\% des articles), 10 passes sur le corpus, des priors $\alpha$ et $\eta$ appris
+automatiquement et la graine 42. Pour comparer avec BERTopic, chaque article est rattaché à son
+\textbf{thème dominant}, c'est-à-dire le thème de plus forte proportion dans $\theta_d$.
+
+\section{Modèle avancé : BERTopic}
+\begin{enumerate}
+  \item \textbf{Embeddings.} Chaque article est encodé par le modèle multilingue
+  \code{paraphrase-multilingual-MiniLM-L12-v2}~\cite{reimers2020} en un vecteur de 384 dimensions
+  (normalisé). Le modèle lit au plus 128 tokens, soit environ le titre et les premières phrases, ce qui
+  convient à des dépêches courtes. Les embeddings sont mis en cache.
+  \item \textbf{UMAP} réduit les vecteurs à 5 dimensions (15 voisins, distance cosinus,
+  \code{min\_dist} = 0, graine 42). En grande dimension, les distances se ressemblent toutes et le
+  regroupement par densité fonctionne mal, d'où cette réduction.
+  \item \textbf{HDBSCAN} regroupe les points denses, avec une taille minimale de 30 articles. Le nombre de
+  thèmes n'est pas fixé à l'avance ; les articles isolés reçoivent l'étiquette $-1$ (hors thème), qui
+  n'est pas un thème.
+  \item \textbf{c-TF-IDF.} Les articles de chaque thème sont concaténés en un seul document, et le poids
+  d'un terme $t$ dans la classe $c$ vaut
+  \begin{equation}
+    W_{t,c} = \mathrm{tf}_{t,c} \cdot \log\left(1 + \frac{A}{f_t}\right),
+  \end{equation}
+  où $\mathrm{tf}_{t,c}$ est la fréquence de $t$ dans la classe $c$, $f_t$ sa fréquence totale et $A$ le
+  nombre moyen de mots par classe. Un mot est caractéristique s'il est fréquent dans le thème et rare
+  ailleurs. Comme le vectoriseur est appliqué à un document \emph{par thème}, \code{min\_df} y compte des
+  thèmes ; nous le fixons à 1 pour ne pas supprimer les mots propres à un seul thème.
+\end{enumerate}
+
+\section{Métriques d'évaluation automatique}
+Les deux modèles sont évalués sur les mêmes 6\,868 articles, avec les mêmes 10 mots par thème.
+\begin{itemize}
+  \item \textbf{NPMI} (\emph{Normalized Pointwise Mutual Information}). Pour deux mots $w_i$ et $w_j$ d'un
+  thème, avec des probabilités estimées sur les co-occurrences dans les articles :
+  \begin{equation}
+    \mathrm{NPMI}(w_i, w_j) = \frac{\log \dfrac{P(w_i, w_j)}{P(w_i)\,P(w_j)}}{-\log P(w_i, w_j)} \in [-1, 1].
+  \end{equation}
+  La valeur 1 signifie que les mots apparaissent toujours ensemble, 0 qu'ils sont indépendants et $-1$
+  qu'ils ne se rencontrent jamais. Le score d'un thème est la moyenne sur ses paires de mots.
+  \item \textbf{Cohérence \Cv}~\cite{roder2015}. Une fenêtre glissante de 110 tokens parcourt les textes ;
+  chaque mot du thème reçoit un vecteur de NPMI avec les autres mots, et l'on moyenne les similarités
+  cosinus entre ces vecteurs. La valeur est comprise entre 0 et 1. Les bigrammes sont intercalés à leur
+  position dans le texte pour que la fenêtre reste locale.
+  \item \textbf{Diversité}~\cite{dieng2020} : proportion de mots uniques parmi les $10 \times T$ mots-clés
+  des $T$ thèmes. La valeur 1 signifie qu'aucun mot n'est répété d'un thème à l'autre.
+  \item \textbf{Couverture} : part des articles qui reçoivent un thème (100\,\% pour LDA, part des articles
+  non classés $-1$ pour BERTopic).
+\end{itemize}
+La diversité diminuant mécaniquement avec le nombre de thèmes, nous comparons LDA (20 thèmes) aux
+\textbf{20 plus grands thèmes BERTopic}, et nous donnons aussi le score de l'ensemble des thèmes.
+
+\section{Nommage par modèle de langage et validation humaine}
+Pour chaque thème, le modèle de langage \code{Qwen2.5-1.5B-Instruct}~\cite{qwen2024}, exécuté localement sur
+CPU, reçoit les 10 mots-clés du thème et les titres de ses 3 articles les plus proches du centre du thème,
+et doit proposer un nom court de 2 à 6 mots. Le décodage est glouton (\code{do\_sample=False}) : à entrée
+identique, la sortie est identique, ce qui rend le nommage reproductible. Exécuter le modèle en local
+évite tout coût, toute clé d'API et tout envoi de données à l'extérieur.
+
+La validation humaine porte sur les 38 thèmes BERTopic et les 20 thèmes LDA, soit 58 thèmes (le sujet en
+exige 30). Pour chaque thème, la grille indique si le nom proposé est correct (oui, partiel ou non), un nom
+corrigé, une note de \textbf{clarté de 1 à 5} (1 = incompréhensible, 2 = très peu clair, 3 = partiellement
+cohérent, 4 = clair, 5 = le nom s'impose à la lecture) et un domaine (numérique \& informatique, commerce
+\& économie, autre). La grille a été pré-remplie avec l'aide d'un assistant IA, puis relue et validée par
+l'un des auteurs : 8 thèmes (les 4 premiers de chaque modèle) ont été vérifiés en détail, les autres ont
+été relus rapidement, et une note a été corrigée.
+
+\section{Modèle dynamique}
+La fonction \code{topics\_over\_time} de BERTopic recalcule les mots-clés de chaque thème année par année, à
+partir des seuls articles de l'année, avec un lissage par la représentation globale et par l'année
+précédente. Elle montre comment le vocabulaire d'un thème évolue. Nous calculons aussi la part annuelle
+des articles des thèmes de chaque domaine.
+
+\section{Règle de détection des thèmes émergents}
+\label{sec:regle}
+Pour un thème $k$ et un mois $t$, on note $n_{k,t}$ le nombre d'articles du thème et $N_t$ le nombre total
+d'articles du mois (articles hors thème compris). La part du thème est
+\begin{equation}
+  s_{k,t} = \frac{n_{k,t}}{N_t}.
+\end{equation}
+Une \textbf{alerte} est levée au mois $t$ si, pendant \textbf{deux mois consécutifs} ($t$ et $t+1$), les
+trois conditions suivantes sont vérifiées :
+\begin{align}
+  & s_{k,t} \geq 3\,\% , \\
+  & s_{k,t} \geq 1{,}5 \times \frac{1}{3}\sum_{i=1}^{3} s_{k,t-i} , \\
+  & n_{k,t} \geq 3 .
+\end{align}
+Si la moyenne des trois mois précédents est nulle, le thème est nouveau : la deuxième condition est
+alors levée. Les seuils se justifient ainsi. 74\,\% des articles répartis entre 38 thèmes donnent une part moyenne
+d'environ 2\,\% : 3\,\% correspond à un thème qui pèse vraiment dans l'actualité du mois. Le facteur 1,5
+traduit une hausse de 50\,\% par rapport au passé récent. Les deux mois consécutifs évitent de réagir à un
+pic isolé. Le minimum de trois articles évite qu'un seul article représente 20\,\% d'un mois presque vide.
+Un thème peut émerger plusieurs fois : chaque épisode est conservé.
+
+Chaque alerte est confrontée aux titres des articles du mois, puis classée selon le même protocole que la
+grille des thèmes (pré-classement assisté, puis relecture) :
+\begin{itemize}[noitemsep]
+  \item \textbf{nouveau sujet} : un sujet qui n'existait pas avant dans le corpus ;
+  \item \textbf{pic d'actualité} : un vrai événement fait monter un sujet déjà connu ;
+  \item \textbf{saisonnier} : une hausse qui revient chaque année au même moment ;
+  \item \textbf{artefact} : une fausse hausse (sujets sans lien, série d'articles d'un même contributeur,
+  mois peu fourni).
+\end{itemize}
+La \textbf{précision} de la règle est la part des alertes classées \og nouveau sujet \fg{} ou \og pic
+d'actualité \fg{}.
+
+\textbf{Filtre de saisonnalité.} Une alerte (thème $k$, mois $m$) est marquée \emph{récurrente} si le même
+thème avait déjà déclenché une alerte entre $m-13$ et $m-11$ mois. Le filtre n'utilise que le passé : il
+pourrait fonctionner en temps réel.
+
+\section{Ablation, sensibilité et stabilité}
+\begin{itemize}
+  \item \textbf{Ablation} (on retire ou remplace un composant) : description des thèmes BERTopic sans les
+  mots vides français, puis avec la représentation \code{KeyBERTInspired}, à partition identique.
+  \item \textbf{Sensibilité} (on fait varier un réglage) : nombre de thèmes $K$ de LDA (10, 20, 30, 38) et
+  taille du vocabulaire (1\,000 ou 5\,000 termes) ; 54 combinaisons de seuils pour la règle d'émergence.
+  \item \textbf{Stabilité} : BERTopic est réentraîné avec 4 graines UMAP (11, 42, 73, 123) et avec 4
+  variantes d'hyperparamètres (\code{min\_topic\_size} $\in \{15, 60\}$, \code{n\_neighbors} $\in \{10, 30\}$) ;
+  LDA est réentraîné avec 3 graines.
+\end{itemize}
+La stabilité est mesurée par l'\textbf{indice de Rand ajusté} :
+\begin{equation}
+  \mathrm{ARI} = \frac{\mathrm{RI} - \mathbb{E}[\mathrm{RI}]}{\max(\mathrm{RI}) - \mathbb{E}[\mathrm{RI}]},
+\end{equation}
+où RI est la proportion de paires d'articles sur lesquelles deux partitions sont d'accord (ensemble ou
+séparés). L'ARI vaut 1 pour des partitions identiques (même si les numéros de thèmes diffèrent) et environ 0
+pour un accord dû au hasard. Nous mesurons aussi la \textbf{stabilité des alertes} : une alerte du modèle
+principal est \emph{retrouvée} si, dans l'autre exécution, le thème qui contient la majorité des mêmes
+articles est lui aussi signalé à $\pm 1$ mois.
+
+% ======================================================================
+% CHAPITRE 4 : EXPÉRIENCES ET RÉSULTATS
+% ======================================================================
+\chapter{Expériences et résultats}
+\label{chap:resultats}
+
+\section{Environnement d'exécution}
+Toutes les expériences tournent sur le CPU d'un ordinateur portable (Python 3.11, Gensim 4.4, BERTopic
+0.17, sentence-transformers 5.4, Transformers 4.57). L'exécution complète du notebook prend environ 25
+minutes la première fois (calcul des embeddings : environ 4 minutes ; nommage par le LLM : environ 13
+minutes), puis environ 8 minutes grâce aux caches.
+
+\section{Thèmes obtenus}
+LDA répartit tous les articles entre 20 thèmes, mais plusieurs mélangent des sujets sans rapport : le thème
+0 réunit \og gaz, santé, électricité, vaccin, prix \fg{}, et le thème 10 associe l'Eurovision et des bilans
+d'excès de vitesse. BERTopic trouve seul \textbf{38 thèmes}, plus fins et plus homogènes (Gilets jaunes,
+COVID-19, Corée du Nord, Eurovision, cyclisme\ldots, voir l'annexe~\ref{annexe:themes}), et laisse
+\textbf{26,3\,\%} des articles hors thème. Les plus gros thèmes BERTopic regroupent des articles
+\og gabarits \fg{} : par exemple, 689 articles de résultats de Ligue~1 et Ligue~2 rédigés sur le même modèle.
+
+\section{Comparaison LDA / BERTopic}
+\begin{table}[H]
+\centering
+\caption{Comparaison sur les mêmes 6\,868 articles, avec les mêmes 10 mots par thème et le même prétraitement.}
+\label{tab:comparaison}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Modèle & Thèmes & \Cv & NPMI & Diversité & Couverture & Clarté humaine \\
+\midrule
+LDA ($K = 20$) & 20 & 0,523 & 0,186 & 0,855 & 100\,\% & 2,85 \\
+BERTopic (20 plus grands) & 20 & \textbf{0,749} & \textbf{0,403} & 0,845 & 61\,\% & --- \\
+BERTopic (tous) & 38 & 0,749 & 0,407 & 0,826 & 74\,\% & \textbf{4,29} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+À nombre de thèmes égal, BERTopic est \textbf{nettement plus cohérent} que LDA (\Cv{} de 0,749 contre
+0,523, NPMI de 0,403 contre 0,186), avec une diversité comparable (environ 0,85) : aucun des deux modèles
+ne répète davantage ses mots. L'avantage de BERTopic a un coût : ses 20 plus grands thèmes ne couvrent que
+61\,\% des articles, et l'ensemble de ses thèmes 74\,\%, contre 100\,\% pour LDA. La
+section~\ref{sec:ablation} montre que la conclusion tient pour toutes les valeurs de $K$ testées.
+
+\screenshot[0.95]{fig2_comparaison_modeles.png}{LDA et BERTopic : mêmes articles, mêmes métriques (\Cv, NPMI, diversité).}
+
+\section{Évaluation humaine et nommage par le LLM}
+L'évaluation humaine confirme les métriques : les thèmes BERTopic sont jugés clairs (note d'au moins 4)
+dans \textbf{79\,\%} des cas, avec une clarté moyenne de \textbf{4,29/5}, contre \textbf{30\,\%} et
+\textbf{2,85/5} pour LDA (figure~\ref{fig:clarte}). La corrélation de Spearman entre la \Cv{} d'un thème et
+sa note de clarté vaut $\rho = 0{,}83$ sur les 58 thèmes (0,77 pour BERTopic seul, 0,71 pour LDA seul ;
+$p < 0{,}001$) : la métrique automatique va dans le même sens que le jugement humain, sans le remplacer.
+
+\screenshot[0.7]{fig3_evaluation_humaine.png}{Répartition des notes de clarté humaines (part des thèmes de chaque modèle).\label{fig:clarte}}
+
+Pour les thèmes BERTopic, le LLM propose un nom \textbf{correct dans 29\,\%} des cas, partiellement correct
+dans 61\,\% (bon sujet, mais nom trop étroit, trop vague ou mal formulé) et \textbf{faux dans 11\,\%}. Sur
+les thèmes LDA, moins clairs, les noms faux montent à 20\,\% : le LLM ne peut pas nommer correctement un
+thème incohérent. Le tableau~\ref{tab:llm} donne des exemples d'erreurs typiques d'un petit modèle.
+
+\begin{table}[H]
+\centering
+\caption{Exemples de noms proposés par le LLM et de noms retenus après validation humaine.}
+\label{tab:llm}
+\small
+\begin{tabular}{p{0.9cm}p{4.3cm}p{4.9cm}p{3.3cm}}
+\toprule
+Thème & Nom proposé par le LLM & Nom retenu & Type d'erreur \\
+\midrule
+B5 & Planétarium extraterrestre & Espace et astronomie & contresens \\
+B6 & Attacks in Syria & Syrie, Irak : guerre et attentats & nom en anglais \\
+B23 & Coronavirus Sante Confinement Dece Ces Pays & COVID-19 : épidémie, confinement et décès & mots recopiés \\
+B1 & Accident train personne blessée & Faits divers : accidents et crimes & trop étroit \\
+L0 & (nom contenant des caractères chinois) & Mélange : santé, énergie, prix & langue + thème incohérent \\
+B15 & Gilets jaunes & Mouvement des Gilets jaunes & correct \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La validation humaine est donc indispensable, comme le demande le sujet : le LLM accélère l'interprétation,
+mais ses propositions doivent toujours être relues.
+
+\section{Évolution dans le temps}
+Le numérique et le commerce sont peu présents dans Wikinews : un seul thème BERTopic sur 38 relève du
+numérique (\og Internet : Wikipédia, Google et réseaux sociaux \fg{}, 135 articles) et deux du commerce et
+de l'économie (\og Énergie : nucléaire, prix du gaz et de l'électricité \fg{}, 47 articles ; \og Transports :
+grèves et entreprises \fg{}, 40 articles). Pourtant, la \textbf{part du numérique progresse nettement à la
+fin de la période} : environ 1\,\% des articles entre 2015 et 2021, puis 4,0\,\%, 4,2\,\% et 4,6\,\% en
+2023, 2024 et 2025 (figure~\ref{fig:domaines}). Le thème \og Énergie \fg{} culmine en 2022 (9,1\,\% des
+articles de l'année pour le domaine), pendant la crise énergétique qui suit l'invasion de l'Ukraine.
+
+\screenshot[0.95]{fig4_domaines_par_annee.png}{Part annuelle des articles des thèmes \og numérique \& informatique \fg{} et \og commerce \& économie \fg{}.\label{fig:domaines}}
+
+Le modèle dynamique montre que le vocabulaire du thème numérique suit l'époque (tableau~\ref{tab:dynamique}).
+
+\begin{table}[H]
+\centering
+\caption{Évolution des mots-clés du thème numérique (\code{topics\_over\_time}, extrait).}
+\label{tab:dynamique}
+\begin{tabular}{ccl}
+\toprule
+Année & Articles & Mots-clés de l'année \\
+\midrule
+2013 & 37 & wikipedia, google, wikimedia, etudiants, encyclopedie \\
+2014 & 15 & google, wikipedia, twitter, turquie, acces \\
+2016 & 8 & snapchat, facebook, application, wikipedia, instagram \\
+2020 & 7 & wikipedia, wikimedia, twitter, zuckerberg, trump \\
+2023 & 12 & meta, google, wikipedia, utilisateurs, loi \\
+2025 & 11 & wikipedia, contributeurs, tiktok, point, journaliste \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Détection des thèmes émergents}
+La règle lève \textbf{83 alertes} sur 24 thèmes. Le tableau~\ref{tab:verdicts} résume leur vérification.
+
+\begin{table}[H]
+\centering
+\caption{Vérification des alertes et effet du filtre de saisonnalité.}
+\label{tab:verdicts}
+\begin{tabular}{lccc}
+\toprule
+Verdict & Alertes & Conservées par le filtre & Marquées récurrentes \\
+\midrule
+Nouveau sujet & 3 & 3 & 0 \\
+Pic d'actualité & 22 & 18 & 4 \\
+Saisonnier & 28 & 14 & 14 \\
+Artefact & 30 & 24 & 6 \\
+\midrule
+Total & 83 & 59 & 24 \\
+Précision (vraies hausses / alertes) & 30\,\% & \textbf{36\,\%} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seules \textbf{25 alertes sur 83} (30\,\%) correspondent à de vraies hausses d'actualité, mais elles sont
+convaincantes : naissance du mouvement des Gilets jaunes (décembre 2018), arrivée de la COVID-19
+(février--mars 2020), premiers vaccins (décembre 2020), invasion de l'Ukraine (février 2022), blocage de
+l'actualité par Meta au Canada (juin 2023), dissolution de l'Assemblée nationale (juin 2024). Les autres
+alertes sont \textbf{saisonnières} (28, surtout la reprise des championnats de football chaque été) ou des
+\textbf{artefacts} (30 : thèmes fourre-tout comme les décès, séries d'articles d'un même contributeur, mois
+peu fournis). La figure~\ref{fig:alertes} illustre chaque type d'alerte.
+
+\screenshot[0.95]{fig5_themes_emergents.png}{Part mensuelle de quelques thèmes ; les traits verticaux sont les alertes, colorées selon le verdict.\label{fig:alertes}}
+
+Le \textbf{filtre de saisonnalité} réduit les alertes à 59 et porte la précision à \textbf{36\,\%}, en
+conservant 84\,\% des vraies hausses et en retirant la moitié des alertes saisonnières. Une première
+version, qui testait seulement si la part du thème dépassait déjà 3\,\% un an plus tôt, retirait aussi les
+grands thèmes réguliers (politique, Ukraine) et faisait \emph{baisser} la précision (27\,\%). La version
+retenue ayant été choisie après cette analyse d'erreurs, son gain est une estimation optimiste. Elle laisse
+surtout intacts les artefacts, qui restent la principale source d'erreur.
+
+\textbf{Période récente.} De 2022--2023 à 2024--2025, les thèmes qui progressent le plus sont les crises en
+Afrique (+4,9 points de pourcentage), la politique américaine (+3,9), les manifestations à Paris (+3,1), la
+politique française (+2,2, avec la dissolution de 2024) et le numérique (+1,3). À l'inverse, la guerre en
+Ukraine recule ($-8{,}1$ points) après le pic de 2022.
+
+\section{Ablation et sensibilité}
+\label{sec:ablation}
+\begin{table}[H]
+\centering
+\caption{Ablation de la description des thèmes BERTopic (partition identique, ARI = 1).}
+\label{tab:ablation}
+\small
+\begin{tabular}{p{6.6cm}cccc}
+\toprule
+Représentation des thèmes & \Cv & NPMI & Diversité & Mots vides \\
+\midrule
+Vectoriseur par défaut (sans mots vides français) & 0,783$^{*}$ & 0,400 & 0,532 & 45\,\% \\
+Vectoriseur français (modèle retenu) & 0,749 & 0,407 & 0,826 & 0\,\% \\
+Vectoriseur français + KeyBERTInspired & 0,480 & 0,111 & 0,808 & 0\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sans les mots vides français, 45\,\% des mots-clés sont des mots vides (\og de \fg{}, \og la \fg{},
+\og les \fg{}\ldots) et la diversité s'effondre de 0,83 à 0,53, alors que les groupes sont identiques
+(ARI = 1). Leur \Cv{} ($^{*}$) paraît plus haute, mais seulement parce que les mots vides sont absents du
+vocabulaire d'évaluation : c'est un exemple concret des limites des métriques de cohérence~\cite{hoyle2021}.
+\code{KeyBERTInspired} favorise des expressions de gabarit (\og douzième journée \fg{}) et dégrade la
+cohérence : nous conservons donc c-TF-IDF.
+
+\begin{table}[H]
+\centering
+\caption{Sensibilité de LDA au nombre de thèmes et à la taille du vocabulaire.}
+\label{tab:lda}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Thèmes & \Cv & NPMI & Diversité \\
+\midrule
+$K = 10$, vocabulaire 5\,000 & 10 & 0,557 & 0,237 & 0,840 \\
+$K = 20$, vocabulaire 1\,000 & 20 & 0,586 & 0,222 & 0,845 \\
+$K = 20$, vocabulaire 5\,000 (retenu) & 20 & 0,523 & 0,186 & 0,855 \\
+$K = 30$, vocabulaire 5\,000 & 30 & 0,538 & 0,197 & 0,813 \\
+$K = 38$, vocabulaire 5\,000 & 38 & 0,545 & 0,205 & 0,845 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Quels que soient $K$ et la taille du vocabulaire, la \Cv{} de LDA reste entre 0,52 et 0,59, toujours sous
+celle de BERTopic (0,75) : la conclusion de la comparaison est robuste (tableau~\ref{tab:lda}). Un
+vocabulaire de 1\,000 termes donne une \Cv{} un peu plus élevée, car les mots fréquents co-occurrent
+davantage, mais les thèmes y sont décrits par des mots plus génériques.
+
+La règle d'émergence est, elle, sensible à ses seuils (figure~\ref{fig:sensibilite}). Sans le minimum de
+trois articles, le nombre d'alertes double (169 au lieu de 83) ; avec trois mois consécutifs au lieu de
+deux, il tombe à 46 ; avec un seuil de 5\,\% au lieu de 3\,\%, à 64.
+
+\screenshot[0.95]{fig6_sensibilite_regle.png}{Nombre d'alertes selon les seuils de la règle (deux mois consécutifs), sans et avec le minimum de trois articles.\label{fig:sensibilite}}
+
+\section{Stabilité}
+\begin{table}[H]
+\centering
+\caption{Stabilité de BERTopic par rapport au modèle principal (graine 42, \code{min\_topic\_size} = 30, \code{n\_neighbors} = 15).}
+\label{tab:stabilite}
+\begin{tabular}{lcccc}
+\toprule
+Variante & Thèmes & Hors thème & ARI & Alertes retrouvées \\
+\midrule
+Graine 11 & 42 & 29\,\% & 0,746 & 88\,\% \\
+Graine 73 & 42 & 27\,\% & 0,711 & 90\,\% \\
+Graine 123 & 42 & 26\,\% & 0,750 & 92\,\% \\
+\code{min\_topic\_size} = 15 & 96 & 29\,\% & 0,309 & 55\,\% \\
+\code{min\_topic\_size} = 60 & 19 & 30\,\% & 0,445 & 78\,\% \\
+\code{n\_neighbors} = 10 & 45 & 30\,\% & 0,578 & 76\,\% \\
+\code{n\_neighbors} = 30 & 38 & 26\,\% & 0,567 & 83\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Entre les 4 graines UMAP, l'ARI moyen de BERTopic vaut \textbf{0,72} (de 0,66 à 0,75). Il atteint 0,82 à
+0,98 si l'on ne garde que les articles classés dans les deux exécutions : l'instabilité vient surtout des
+articles qui passent d'un thème au groupe $-1$. Surtout, \textbf{les alertes sont plus stables que les
+partitions} : 88 à 92\,\% des alertes du modèle principal sont retrouvées avec une autre graine. LDA est
+moins stable (ARI de 0,48 entre 3 graines, \Cv{} de 0,50 à 0,60 selon la graine). Les hyperparamètres pèsent
+davantage que la graine (tableau~\ref{tab:stabilite} et figure~\ref{fig:stabilite}) : avec
+\code{min\_topic\_size} = 15, BERTopic produit 96 thèmes et ne retrouve que 55\,\% des alertes. Les
+grandes tendances sont donc solides, mais le découpage fin en thèmes dépend des réglages.
+
+\screenshot[0.9]{fig7_stabilite.png}{ARI par rapport au modèle principal et part des alertes retrouvées, pour chaque variante.\label{fig:stabilite}}
+
+% ======================================================================
+% CHAPITRE 5 : ANALYSE DES ERREURS
+% ======================================================================
+\chapter{Analyse des erreurs}
+\label{chap:erreurs}
+
+\section{Articles hors thème}
+26,3\,\% des articles sont classés $-1$ par BERTopic, et jusqu'à 35\,\% en 2024--2025. Ce sont des sujets
+isolés (un prêt européen à la Grèce, l'autonomie de la Vallée d'Aoste) ou des brèves très courtes
+(\og Ebola : l'OMS recense 7000 morts \fg{}, 59 mots). Ce n'est pas une erreur au sens strict : HDBSCAN
+refuse de forcer un article dans un groupe auquel il ne ressemble pas. On pourrait les réaffecter au thème
+le plus proche, au risque de rendre les thèmes moins nets.
+
+\section{Articles gabarits}
+Les plus gros thèmes BERTopic regroupent des articles rédigés sur un même modèle (résultats de Ligue~1 et
+Ligue~2, 689 articles ; championnat d'Espagne, 368 articles). Ils sont parfaitement cohérents mais peu
+informatifs, et ce sont eux qui produisent les alertes saisonnières.
+
+\section{Thèmes en double}
+Certains thèmes BERTopic ont des centres très proches (similarité cosinus des centres) : les deux thèmes
+COVID-19, \og vaccins \fg{} et \og épidémie \fg{} (0,82) ; Ligue~1 et championnat d'Espagne (0,82) ; deux thèmes
+de rugby (0,81). Ce sont des sous-thèmes légitimes, mais un lecteur pourrait vouloir les fusionner.
+
+\section{Polysémie et mots parasites}
+Dans LDA, le mot \og jaunes \fg{}, qui vient des \emph{cartons jaunes} au football, rapproche le football
+des Gilets jaunes : LDA ne voit que des mots et confond leurs sens. Le mot \og utc \fg{}, qui désigne l'heure
+des lancements spatiaux, apparaît dans le thème Espace ; \og ii \fg{} et \og edf \fg{} parasitent un thème
+québécois de LDA.
+
+\section{Thèmes mélangés}
+Le thème BERTopic \og Transports \fg{} réunit des grèves, la faillite d'une concession de TGV et la tournée
+d'un groupe de métal (clarté 2). Plus largement, LDA et BERTopic découpent très différemment le corpus :
+leur ARI vaut 0,49, et seuls 29\,\% des thèmes BERTopic tombent à plus de 80\,\% dans un même thème LDA, ce
+qui confirme que LDA mélange plusieurs sujets dans un même thème.
+
+\section{Fausses alertes}
+Les thèmes fourre-tout (décès, faits divers) fluctuent au hasard : trois décès sans lien le même mois
+suffisent à déclencher une alerte. Les séries d'articles publiées par un même contributeur, comme les
+communiqués sur des subventions municipales québécoises d'avril 2021, créent un pic d'activité éditoriale
+et non d'actualité. Enfin, dans les mois peu fournis, la part d'un thème grimpe sans hausse réelle du
+nombre d'articles.
+
+% ======================================================================
+% CHAPITRE 6 : LIMITES ET ASPECTS ÉTHIQUES
+% ======================================================================
+\chapter{Limites et aspects éthiques}
+\label{chap:limites}
+
+\section{Limites}
+\begin{itemize}
+  \item \textbf{Corpus.} Wikinews est écrit par des bénévoles et n'est pas représentatif de la presse : il
+  traite beaucoup de sport, de la France et du Québec, peu d'économie et de numérique, et son volume
+  s'effondre après 2016. Une hausse de \emph{part} peut venir d'une baisse des autres sujets.
+  \item \textbf{Modèles.} L'encodeur ne lit que les 128 premiers tokens de chaque article. BERTopic
+  n'attribue qu'un thème par article et en laisse 26\,\% hors thème.
+  \item \textbf{Règle.} Ses seuils sont fixés à la main, et ses alertes doivent être vérifiées. Le filtre de
+  saisonnalité ne fonctionne qu'à partir de la deuxième année et a été choisi après l'analyse d'erreurs.
+  \item \textbf{Évaluation.} L'évaluation humaine repose sur une pré-annotation assistée relue par un seul
+  annotateur, dont 8 thèmes en détail ; il n'y a pas de mesure d'accord entre annotateurs (kappa de Cohen).
+  La \Cv{} peut être trompée, par exemple par des mots vides.
+  \item \textbf{Nommage.} Le LLM utilisé est petit (1,5 milliard de paramètres) ; un modèle plus grand
+  produirait sans doute de meilleurs noms.
+\end{itemize}
+
+\section{Aspects éthiques}
+\begin{itemize}
+  \item \textbf{Licences et attribution.} Les données sont publiques, collectées par l'API officielle et
+  publiées sous licence libre (CC~BY~2.5 et CC~BY-SA~4.0). Chaque article garde son URL pour l'attribution,
+  et toute redistribution du corpus doit respecter ces licences.
+  \item \textbf{Données personnelles.} Aucune donnée personnelle privée n'est collectée. Les personnes
+  citées sont des personnalités publiques, et l'analyse porte sur des thèmes, pas sur des individus.
+  \item \textbf{Usage des résultats.} Un détecteur de tendances peut orienter une rédaction ou une veille.
+  Ses alertes sont des \emph{signaux à vérifier}, pas des faits, et le biais éditorial du corpus doit être
+  rappelé avec chaque résultat.
+  \item \textbf{Modèle de langage.} Le LLM tourne en local : aucune donnée ne quitte la machine, et ses
+  sorties sont toujours relues par un humain.
+  \item \textbf{Coût environnemental.} L'ensemble tourne sur le CPU d'un ordinateur portable, en environ 25
+  minutes.
+\end{itemize}
+
+% ======================================================================
+% CONCLUSION
+% ======================================================================
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+\markboth{Conclusion générale et perspectives}{}
+
+Ce projet a traité de bout en bout la détection de thèmes et de tendances émergentes sur 6\,868 articles
+de Wikinews en français, de la collecte à l'analyse critique des résultats.
+
+\textbf{(Q1)} À données et métriques égales, BERTopic produit des thèmes plus cohérents (\Cv{} de 0,75
+contre 0,52) et plus lisibles (clarté de 4,3 contre 2,85 sur 5) que LDA, au prix de 26\,\% d'articles hors
+thème. Le nommage par modèle de langage accélère l'interprétation, mais seuls 29\,\% des noms sont
+utilisables tels quels : la validation humaine reste indispensable.
+
+\textbf{(Q2)} Une règle statistique explicite retrouve les grands événements de la période (Gilets jaunes,
+COVID-19, guerre en Ukraine, crise de l'énergie, dissolution de 2024). Sa précision brute est modeste
+(30\,\%) et le filtre de saisonnalité la porte à 36\,\% ; les artefacts restent la principale limite. Dans
+ce corpus, le numérique progresse récemment, d'environ 1\,\% des articles avant 2022 à plus de 4\,\% en
+2023--2025.
+
+\textbf{(Q3)} Les alertes sont stables vis-à-vis de la graine aléatoire (environ 90\,\% retrouvées), mais le
+découpage fin en thèmes dépend des hyperparamètres, en particulier de la taille minimale des thèmes.
+
+\textbf{Perspectives.} Plusieurs améliorations sont possibles : utiliser un encodeur capable de lire tout
+l'article ; intégrer à la règle une référence saisonnière (le même mois de l'année précédente) ou un test
+statistique tenant compte du faible nombre d'articles ; employer un modèle de langage plus grand pour le
+nommage ; faire annoter les thèmes par plusieurs personnes et mesurer leur accord ; enfin, valider les
+tendances sur un second corpus de presse, plus représentatif.
+
+% ======================================================================
+% BIBLIOGRAPHIE
+% ======================================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Bibliographie}
+\bibitem{blei2003} D.~M. Blei, A.~Y. Ng et M.~I. Jordan. Latent Dirichlet Allocation. \emph{Journal of Machine Learning Research}, 3:993--1022, 2003.
+\bibitem{hoffman2010} M. Hoffman, D.~M. Blei et F. Bach. Online Learning for Latent Dirichlet Allocation. \emph{NeurIPS}, 2010.
+\bibitem{blei2006} D.~M. Blei et J.~D. Lafferty. Dynamic Topic Models. \emph{ICML}, 113--120, 2006.
+\bibitem{reimers2019} N. Reimers et I. Gurevych. Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. \emph{EMNLP-IJCNLP}, 3982--3992, 2019.
+\bibitem{reimers2020} N. Reimers et I. Gurevych. Making Monolingual Sentence Embeddings Multilingual using Knowledge Distillation. \emph{EMNLP}, 4512--4525, 2020.
+\bibitem{grootendorst2022} M. Grootendorst. BERTopic: Neural topic modeling with a class-based TF-IDF procedure. arXiv:2203.05794, 2022.
+\bibitem{mcinnes2018} L. McInnes, J. Healy et J. Melville. UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction. arXiv:1802.03426, 2018.
+\bibitem{campello2013} R.~J.~G.~B. Campello, D. Moulavi et J. Sander. Density-Based Clustering Based on Hierarchical Density Estimates. \emph{PAKDD}, 160--172, 2013.
+\bibitem{allan2002} J. Allan (dir.). \emph{Topic Detection and Tracking: Event-based Information Organization}. Kluwer, 2002.
+\bibitem{kleinberg2002} J. Kleinberg. Bursty and Hierarchical Structure in Streams. \emph{KDD}, 91--101, 2002.
+\bibitem{chang2009} J. Chang, J. Boyd-Graber, S. Gerrish, C. Wang et D.~M. Blei. Reading Tea Leaves: How Humans Interpret Topic Models. \emph{NeurIPS}, 2009.
+\bibitem{bouma2009} G. Bouma. Normalized (Pointwise) Mutual Information in Collocation Extraction. \emph{GSCL}, 31--40, 2009.
+\bibitem{lau2014} J.~H. Lau, D. Newman et T. Baldwin. Machine Reading Tea Leaves: Automatically Evaluating Topic Coherence and Topic Model Quality. \emph{EACL}, 530--539, 2014.
+\bibitem{roder2015} M. Röder, A. Both et A. Hinneburg. Exploring the Space of Topic Coherence Measures. \emph{WSDM}, 399--408, 2015.
+\bibitem{dieng2020} A.~B. Dieng, F.~J.~R. Ruiz et D.~M. Blei. Topic Modeling in Embedding Spaces. \emph{Transactions of the ACL}, 8:439--453, 2020.
+\bibitem{hoyle2021} A. Hoyle, P. Goel, A. Hian-Cheong, D. Peskov, J. Boyd-Graber et P. Resnik. Is Automated Topic Model Evaluation Broken? The Incoherence of Coherence. \emph{NeurIPS}, 2021.
+\bibitem{hubert1985} L. Hubert et P. Arabie. Comparing Partitions. \emph{Journal of Classification}, 2:193--218, 1985.
+\bibitem{qwen2024} Qwen Team. Qwen2.5 Technical Report. arXiv:2412.15115, 2024.
+\bibitem{wikinews} Wikinews. Wikinews:Droit d'auteur. \url{https://fr.wikinews.org/wiki/Wikinews:Droit_d'auteur} (consulté le 29/11/2026).
+\end{thebibliography}
+
+% ======================================================================
+% ANNEXES
+% ======================================================================
+\appendix
+
+\chapter{Organisation du projet et reproductibilité}
+\label{annexe:repro}
+
+\section{Organisation du dépôt}
+\begin{itemize}[noitemsep]
+  \item \code{notebooks/Sujet4\_Themes\_et\_tendances.ipynb} : notebook exécuté de haut en bas (livrable) ;
+  \item \code{analysis.py} : prétraitement, métriques, règle d'émergence, stabilité ;
+  \item \code{collect\_wikinews.py} : collecte et nettoyage des articles via l'API MediaWiki ;
+  \item \code{test\_analysis.py}, \code{test\_collect\_wikinews.py} : 24 tests unitaires ;
+  \item \code{data/corpus\_articles.csv} : corpus (date, titre, texte, URL, licence) ;
+  \item \code{data/evaluation\_humaine.csv}, \code{data/episodes\_annotes.csv} : évaluations humaines ;
+  \item \code{figures/}, \code{resultats/} : figures et tableaux produits par le notebook ;
+  \item \code{docs/article.pdf} : article de 6 pages.
+\end{itemize}
+
+\section{Reproduire les résultats}
+\begin{lstlisting}[language=bash]
+pip install -r requirements.txt
+python -m unittest
+jupyter nbconvert --to notebook --execute --inplace notebooks/Sujet4_Themes_et_tendances.ipynb
+# Recollecter le corpus (environ 25 minutes) :
+python collect_wikinews.py --output data/corpus_articles.csv --raw-output data/raw_pages.jsonl
+\end{lstlisting}
+Les graines aléatoires sont fixées, les versions des bibliothèques sont affichées en tête du notebook, les
+embeddings et les noms produits par le LLM sont mis en cache, et le décodage du LLM est glouton. Wikinews
+étant un site vivant, une nouvelle collecte peut différer légèrement du corpus fourni.
+
+\section{Extrait de code : la règle d'émergence}
+\begin{lstlisting}
+for topic in wide.columns:
+    values = wide[topic].to_numpy(dtype=float)   # part mensuelle du theme
+    index = baseline_months
+    while index <= len(all_months) - consecutive_months:
+        baseline = values[index - baseline_months:index].mean()
+        period = values[index:index + consecutive_months]
+        meets_growth = baseline == 0 or np.all(period >= growth_ratio * baseline)
+        meets_volume = np.all(counts[index:index + consecutive_months] >= min_count)
+        if np.all(period >= min_share) and meets_growth and meets_volume:
+            findings.append({"topic": topic, "first_emerging_month": all_months[index]})
+            # ... on avance jusqu'a la fin de l'episode
+\end{lstlisting}
+
+\chapter{Les 38 thèmes BERTopic}
+\label{annexe:themes}
+
+Le tableau~\ref{tab:themes} liste les 38 thèmes trouvés par BERTopic, du plus grand au plus petit, avec le nom
+proposé par le modèle de langage, le nom retenu après validation humaine et la note de clarté.
+
+\begin{table}[H]
+\centering
+\caption{Les 38 thèmes BERTopic : taille, nom retenu, nom proposé par le LLM, clarté (1 à 5) et validité du nom LLM.}
+\label{tab:themes}
+{\footnotesize
+\begin{tabular}{r r p{5.6cm} p{4.4cm} c c}
+\toprule
+N° & Articles & Nom retenu (validation humaine) & Nom proposé par le LLM & Clarté & Nom LLM \\
+\midrule
+0 & 689 & Football : résultats de Ligue 1 et Ligue 2 & Championnat de France Ligue & 5 & oui \\
+1 & 573 & Faits divers : accidents et crimes & Accident train personne blessée & 3 & partiel \\
+2 & 368 & Football : championnat d'Espagne (Liga) & Championnat Espagnol de Football & 5 & oui \\
+3 & 293 & Nécrologie : décès de personnalités & Acteurs français de cinéma & 4 & partiel \\
+4 & 265 & Politique française : élections et partis & Parti présidentiel française & 4 & partiel \\
+5 & 229 & Espace et astronomie & Planétarium extraterrestre & 5 & non \\
+6 & 227 & Syrie, Irak : guerre et attentats (État islamique) & Attacks in Syria & 4 & partiel \\
+7 & 221 & Conflits et crises en Afrique (Mali, RDC, Burundi) & Burundi Mali Rwanda RDC & 4 & partiel \\
+8 & 180 & Guerre et crise Russie–Ukraine & Russie-Ukraine & 5 & oui \\
+9 & 137 & Aviation : accidents d'avion et industrie aéronautique & Accident aéronautique Boeing Airbus & 4 & partiel \\
+10 & 135 & Internet : Wikipédia, Google et réseaux sociaux & Google-Wikipedia suppression accès & 4 & partiel \\
+11 & 122 & Cyclisme sur route & Tour cycliste & 5 & oui \\
+12 & 120 & Québec : eau, environnement et projets municipaux & Québec eaux urbaines & 3 & partiel \\
+13 & 106 & Jeux olympiques (Sotchi 2014, Rio 2016) & Jeux olympiques Rio 2016 & 5 & partiel \\
+14 & 105 & Rugby et handball : championnats de France & Rugby France Champions Cup & 3 & partiel \\
+15 & 93 & Mouvement des Gilets jaunes (2018–2019) & Gilets jaunes & 5 & oui \\
+16 & 89 & Catastrophes naturelles : séismes et typhons & Séisme-Japon-Tsunami & 5 & partiel \\
+17 & 85 & Politique américaine (Trump, Biden) & Trump-Biden transition & 5 & partiel \\
+18 & 84 & Rugby international : Coupe du monde et Tournoi des Six Nations & Coupe du monde rugby 2019 & 4 & partiel \\
+19 & 77 & Afrique : élections et pouvoir politique & RDC élections présidentielles & 3 & partiel \\
+20 & 73 & COVID-19 : vaccins et traitements & Covid Vaccination Sante & 5 & oui \\
+21 & 67 & Lois et Parlement (France et UE) & Loi Europeenne France Banques Gouvernement & 3 & non \\
+22 & 64 & Patinage artistique : résultats des compétitions & Patinage artistique programmatique & 5 & partiel \\
+23 & 63 & COVID-19 : épidémie, confinement et décès & Coronavirus Sante Confinement Dece Ces Pays & 5 & non \\
+24 & 60 & Courses de chiens de traîneau (Iditarod, Yukon Quest) & Iditarod & 5 & oui \\
+25 & 58 & Triathlon & Triathlons internationaux & 5 & oui \\
+26 & 47 & Festivals et événements culturels & Festival cinématographique Aoste-Toulouse & 3 & partiel \\
+27 & 47 & Énergie : nucléaire, prix du gaz et de l'électricité & Énergies renouvelables vs nucléaire & 4 & partiel \\
+28 & 47 & Musées et expositions au Québec & Exposition MBAM & 5 & partiel \\
+29 & 45 & Manifestations et rassemblements à Paris & Manifestation anti-racisme & 4 & non \\
+30 & 45 & Concours Eurovision de la chanson & Concours Eurovision chanson & 5 & oui \\
+31 & 40 & Transports : grèves et entreprises (SNCF, Uber, aérien) & Greves transports & 2 & partiel \\
+32 & 40 & Vatican et Église catholique & Vatican François & 5 & partiel \\
+33 & 39 & Corée du Nord & Corée du Nord & 5 & oui \\
+34 & 38 & Bilans d'excès de vitesse (Pagny-le-Château) & Excès de vitesse & 5 & partiel \\
+35 & 32 & Politique québécoise et canadienne & Parti québécois nomme ministre & 4 & partiel \\
+36 & 31 & Canada : intempéries et feux de forêt & Feu de forêt au Canada & 3 & partiel \\
+37 & 31 & Mariage pour tous (2013) & Loi mariage homosexuel & 5 & oui \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\end{document}
